@@ -1,0 +1,70 @@
+# Design System Configuration
+
+# Color palette
+colors:
+  primary: "#001f3f"  # Navy
+  secondary: "#0074D9"  # Blue
+  success: "#2ECC40"  # Green
+  warning: "#FF4136"  # Red
+  info: "#B10DC9"  # Purple
+  light: "#F7F7F7"  # Light gray
+  dark: "#111111"  # Dark gray
+  white: "#FFFFFF"
+
+# Typography
+typography:
+  headings:
+    fontFamily: "Source Serif 4, serif"
+    fontWeight: 700
+    lineHeight: 1.2
+  body:
+    fontFamily: "Source Sans 3, sans-serif"
+    fontWeight: 400
+    lineHeight: 1.6
+  code:
+    fontFamily: "Courier New, monospace"
+    fontWeight: 400
+    lineHeight: 1.4
+
+# Spacing scale (in pixels)
+spacing:
+  xs: 4
+  sm: 8
+  md: 16
+  lg: 24
+  xl: 32
+  xxl: 48
+
+# Border radius (sharp corners = 0)
+borderRadius: 0
+
+# Breakpoints for responsive design
+breakpoints:
+  mobile: 320
+  tablet: 768
+  desktop: 1024
+  wide: 1440
+
+# Component styles
+components:
+  button:
+    padding: "12px 24px"
+    borderRadius: 0
+    fontSize: "16px"
+    fontWeight: 600
+  card:
+    padding: "24px"
+    borderRadius: 0
+    borderWidth: 1
+    borderColor: "#001f3f"
+  link:
+    textDecoration: "underline"
+    color: "#001f3f"
+    hoverColor: "#0074D9"
+
+# Accessibility settings
+accessibility:
+  minContrastRatio: 4.5
+  largeTextContrastRatio: 3
+  focusOutlineWidth: 2
+  focusOutlineColor: "#0074D9"

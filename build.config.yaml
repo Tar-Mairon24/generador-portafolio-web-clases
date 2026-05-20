@@ -1,0 +1,37 @@
+# Build Configuration for Portfolio Website
+
+# Source file path (relative to project root)
+sourceFile: ./portfolio.yaml
+
+# Output directory path (relative to project root)
+outputDir: ./dist
+
+# Design system configuration file path
+designSystemPath: ./DESIGN.md
+
+# Build mode: development or production
+mode: production
+
+# Minification settings
+minify:
+  html: true
+  css: true
+  js: true
+
+# Image optimization settings
+imageOptimization:
+  enabled: true
+  quality: 80
+  formats:
+    - webp
+    - jpeg
+
+# Performance settings
+performance:
+  maxBuildTime: 5000  # milliseconds
+  maxOutputSize: 52428800  # 50MB in bytes
+
+# Logging settings
+logging:
+  level: info
+  verbose: false
