@@ -29,8 +29,8 @@ This implementation plan transforms the portfolio website design into a series o
     - **Property 1: Data Integrity Through Validation**
     - **Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8**
 
-- [ ] 2. Core Data Loading and Parsing
-  - [ ] 2.1 Implement YAML parser and PortfolioDataLoader
+- [x] 2. Core Data Loading and Parsing
+  - [x] 2.1 Implement YAML parser and PortfolioDataLoader
     - Create src/loaders/PortfolioDataLoader.ts
     - Implement loadData() to read and parse portfolio.yaml
     - Implement getUnits(), getUnitByNumber(), getEvidenceById() query methods
@@ -41,7 +41,7 @@ This implementation plan transforms the portfolio website design into a series o
     - **Property 4: Data Loading Round-Trip**
     - **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8**
 
-  - [ ] 2.3 Implement data deserialization and type conversion
+  - [x] 2.3 Implement data deserialization and type conversion
     - Create src/parsers/PortfolioParser.ts
     - Deserialize YAML into typed PortfolioData objects
     - Handle date parsing (ISO 8601 format)
@@ -52,8 +52,8 @@ This implementation plan transforms the portfolio website design into a series o
     - **Property 21: Parser and Serializer Round-Trip**
     - **Validates: Requirements 24.1, 24.2, 24.3, 24.4, 24.5, 26.1, 26.2, 26.3, 26.4, 26.5, 26.6**
 
-- [ ] 3. Data Validation Layer
-  - [ ] 3.1 Implement schema validation (DataValidator)
+- [x] 3. Data Validation Layer
+  - [x] 3.1 Implement schema validation (DataValidator)
     - Create src/validators/DataValidator.ts
     - Validate required fields (metadata, unidades, sections)
     - Validate unit structure (numero 1-5, titulo, evidencias)
@@ -65,7 +65,7 @@ This implementation plan transforms the portfolio website design into a series o
     - **Property 1: Data Integrity Through Validation**
     - **Validates: Requirements 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13**
 
-  - [ ] 3.3 Implement attachment path validation (AttachmentHandler)
+  - [x] 3.3 Implement attachment path validation (AttachmentHandler)
     - Create src/handlers/AttachmentHandler.ts
     - Validate paths for traversal attempts (.., absolute paths, null bytes)
     - Restrict to allowed directories (/attachments, /assets, /content)
@@ -76,7 +76,7 @@ This implementation plan transforms the portfolio website design into a series o
     - **Property 2: Path Traversal Prevention**
     - **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8**
 
-  - [ ] 3.5 Implement file type validation
+  - [x] 3.5 Implement file type validation
     - Validate file extensions match declared tipo (pdf, imagen, codigo, otro)
     - Reject executable files (.exe, .sh, .bat, .com)
     - Check file size (max 100MB)
@@ -87,7 +87,7 @@ This implementation plan transforms the portfolio website design into a series o
     - **Property 3: File Type Validation**
     - **Validates: Requirements 4.1, 4.2, 4.3, 4.4, 4.5, 4.6**
 
-- [ ] 4. Checkpoint - Validation Complete
+- [x] 4. Checkpoint - Validation Complete
   - Ensure all validation tests pass, ask the user if questions arise.
 
 

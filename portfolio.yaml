@@ -1,0 +1,115 @@
+metadata:
+  titulo: Mi Portafolio de Cómputo en la Nube
+  autor: Juan Pérez García
+  materia: Cómputo en la Nube
+  institucion: TecNM Saltillo
+  semestre: 10mo
+  idioma: es
+
+portada:
+  titulo: Portafolio de Cómputo en la Nube
+  subtitulo: Semestre 10mo - TecNM Saltillo
+
+indice:
+  titulo: Índice
+  autoGenerar: true
+
+introduccion:
+  titulo: Introducción
+  contenido: |
+    Este portafolio documenta mi aprendizaje en el curso de Cómputo en la Nube.
+    A lo largo de cinco unidades, he explorado conceptos fundamentales de computación en la nube.
+
+objetivos:
+  titulo: Objetivos del Curso
+  contenido: |
+    - Comprender los fundamentos de la computación en la nube
+    - Implementar soluciones en plataformas cloud
+    - Optimizar recursos en entornos distribuidos
+
+unidades:
+  - numero: 1
+    titulo: Fundamentos de Cómputo en la Nube
+    descripcion: Introducción a conceptos básicos de cloud computing
+    objetivos:
+      - Entender modelos de servicio (IaaS, PaaS, SaaS)
+      - Conocer proveedores principales
+      - Identificar casos de uso
+    evidencias:
+      - id: tarea-1-1
+        titulo: Investigación de Proveedores Cloud
+        tipo: tarea
+        descripcion: Análisis comparativo de AWS, Azure y GCP
+        fecha: 2024-01-15
+        contenido: Documento con análisis de características principales
+        adjuntos:
+          - nombre: analisis-proveedores.pdf
+            ruta: attachments/unidad1/analisis-proveedores.pdf
+            tipo: pdf
+      - id: proyecto-1-1
+        titulo: Configuración de Cuenta Cloud
+        tipo: proyecto
+        descripcion: Crear y configurar una cuenta en un proveedor cloud
+        fecha: 2024-01-25
+        contenido: Documentación del proceso de configuración
+        adjuntos: []
+    reflexion: En esta unidad aprendí los conceptos fundamentales de cloud computing
+
+  - numero: 2
+    titulo: Servicios de Infraestructura
+    descripcion: Exploración de servicios IaaS
+    objetivos:
+      - Configurar máquinas virtuales
+      - Gestionar almacenamiento
+      - Implementar redes virtuales
+    evidencias: []
+    reflexion: Unidad en progreso
+
+  - numero: 3
+    titulo: Plataformas y Contenedores
+    descripcion: Uso de PaaS y tecnologías de contenedores
+    objetivos:
+      - Entender Docker y Kubernetes
+      - Desplegar aplicaciones en contenedores
+      - Orquestar servicios
+    evidencias: []
+    reflexion: Unidad en progreso
+
+  - numero: 4
+    titulo: Bases de Datos en la Nube
+    descripcion: Servicios de base de datos en plataformas cloud
+    objetivos:
+      - Configurar bases de datos relacionales
+      - Usar bases de datos NoSQL
+      - Implementar replicación y backup
+    evidencias: []
+    reflexion: Unidad en progreso
+
+  - numero: 5
+    titulo: Seguridad y Optimización
+    descripcion: Prácticas de seguridad y optimización de costos
+    objetivos:
+      - Implementar controles de seguridad
+      - Optimizar costos de infraestructura
+      - Monitorear y auditar recursos
+    evidencias: []
+    reflexion: Unidad en progreso
+
+reflexionFinal:
+  titulo: Reflexión Final
+  contenido: |
+    A través de este curso, he adquirido conocimientos fundamentales en computación en la nube.
+    Las prácticas realizadas me han permitido entender mejor cómo funcionan los servicios cloud.
+
+conclusion:
+  titulo: Conclusión
+  contenido: |
+    Este portafolio representa mi progreso en el aprendizaje de cómputo en la nube.
+    Continuaré expandiendo mis conocimientos en esta área.
+
+anexos:
+  - titulo: Referencias Bibliográficas
+    contenido: |
+      - AWS Documentation
+      - Azure Learning Paths
+      - Google Cloud Training
