@@ -2,7 +2,7 @@
 
 ## Overview
 
-A static site generation system for a Cloud Computing course portfolio at TecNM Saltillo that transforms a single YAML source file into a fully rendered, responsive website. The system showcases coursework across 5 units with homeworks, projects, and annexes, following an institutional design system with navy primary color, serif headlines, and sharp corners. The architecture prioritizes data integrity through build-time validation, secure file handling for GitHub Pages/Vercel hosting, and accessibility-first component design.
+A simple static site generation system for a Cloud Computing course portfolio that transforms a single YAML source file into a working HTML website. The system showcases coursework across 5 units with homeworks, projects, and annexes. The architecture prioritizes simplicity and ease of use: load YAML, validate basic structure, render HTML pages, done.
 
 ## Architecture
 
@@ -11,10 +11,9 @@ graph TD
     A["Source Data<br/>(portfolio.yaml)"] -->|Parse & Validate| B["Data Validation Layer"]
     B -->|Transform| C["Data Model<br/>(Units, Evidences, Attachments)"]
     C -->|Generate| D["Static Site Generator"]
-    D -->|Render| E["Component System"]
-    E -->|Output| F["Static HTML/CSS<br/>(GitHub Pages/Vercel)"]
-    G["Design System<br/>(DESIGN.md)"] -->|Styles| E
-    H["Attachment Files<br/>(PDFs, Images, Code)"] -->|Reference| D
+    D -->|Render| E["HTML Templates"]
+    E -->|Output| F["Static HTML<br/>(dist/)"]
+    G["Attachment Files<br/>(PDFs, Images, Code)"] -->|Copy| F
 ```
 
 ## Sequence Diagrams
@@ -32,29 +31,11 @@ sequenceDiagram
     Dev->>Build: npm run build
     Build->>Validator: Load portfolio.yaml
     Validator->>Validator: Validate schema
-    Validator->>Validator: Validate file paths
     Validator->>Build: Return validated data
     Build->>Generator: Pass validated data
-    Generator->>Generator: Transform to pages
+    Generator->>Generator: Render HTML pages
     Generator->>Output: Write HTML files
     Output->>Dev: Build complete
-```
-
-### Runtime Navigation Flow
-
-```mermaid
-sequenceDiagram
-    participant User as User
-    participant Browser as Browser
-    participant Page as Portfolio Page
-    participant Assets as Static Assets
-    
-    User->>Browser: Click unit link
-    Browser->>Page: Request /unidad-1/index.html
-    Page->>Assets: Load CSS/JS
-    Assets->>Browser: Return styles
-    Browser->>Page: Render with design system
-    Page->>Browser: Display unit content
 ```
 
 ## Components and Interfaces
@@ -81,7 +62,7 @@ interface PortfolioDataLoader {
 
 ### Component 2: DataValidator
 
-**Purpose**: Validates portfolio data structure, file references, and attachment paths at build time.
+**Purpose**: Validates portfolio data structure and file references at build time.
 
 **Interface**:
 ```typescript
@@ -98,12 +79,11 @@ interface DataValidator {
 - Enforce required fields and types
 - Validate file path safety (no path traversal)
 - Check attachment file existence
-- Validate URL formats and references
 - Report comprehensive error messages
 
 ### Component 3: StaticSiteGenerator
 
-**Purpose**: Transforms validated portfolio data into static HTML pages using template rendering.
+**Purpose**: Transforms validated portfolio data into static HTML pages.
 
 **Interface**:
 ```typescript
@@ -122,30 +102,26 @@ interface StaticSiteGenerator {
 - Render pages from templates
 - Generate navigation elements
 - Handle static asset copying
-- Generate sitemap and metadata
 
-### Component 4: DesignSystemRenderer
+### Component 4: TemplateRenderer
 
-**Purpose**: Applies institutional design system styles and components to rendered pages.
+**Purpose**: Renders HTML pages from templates with data interpolation.
 
 **Interface**:
 ```typescript
-interface DesignSystemRenderer {
-  applyTheme(html: string): string
-  renderHeader(title: string, subtitle?: string): string
+interface TemplateRenderer {
+  renderPage(template: string, data: PageData): string
+  renderHeader(title: string): string
   renderNavigation(items: NavItem[]): string
-  renderCard(content: CardContent): string
-  renderButton(label: string, href: string): string
   renderAttachmentLink(attachment: Attachment): string
 }
 ```
 
 **Responsibilities**:
-- Apply CSS classes from design system
+- Interpolate data into templates
 - Render consistent header/footer
 - Generate navigation menus
-- Style cards and content blocks
-- Ensure accessibility attributes
+- Escape HTML to prevent injection
 
 ### Component 5: AttachmentHandler
 
@@ -157,13 +133,11 @@ interface AttachmentHandler {
   validateAttachmentPath(path: string): boolean
   copyAttachmentToOutput(source: string, dest: string): Promise<void>
   generateAttachmentUrl(attachment: Attachment): string
-  validateFileType(file: Attachment): boolean
 }
 ```
 
 **Responsibilities**:
 - Prevent path traversal attacks
-- Validate file types (PDF, images, code)
 - Copy files to output directory
 - Generate safe URLs
 - Handle missing files gracefully
@@ -704,131 +678,71 @@ if (!validationResult.isValid) {
 
 **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8**
 
-### Property 3: File Type Validation
-
-*For any* attachment file, the file extension SHALL match the declared tipo (pdf, imagen, codigo, otro), and executable files SHALL be rejected.
-
-**Validates: Requirements 4.1, 4.2, 4.3, 4.4, 4.5, 4.6**
-
-### Property 4: Data Loading Round-Trip
+### Property 3: Data Loading Round-Trip
 
 *For any* valid portfolio.yaml file, loading then parsing SHALL produce a PortfolioData object that contains all original data with correct structure and types.
 
 **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8**
 
-### Property 5: Build Process Completeness
+### Property 4: Build Process Completeness
 
 *For any* valid portfolio data, the build process SHALL generate all required pages (cover, index, introduction, objectives, 5 units, evidences, reflection, conclusion, annexes) and copy all attachments to output.
 
 **Validates: Requirements 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11**
 
-### Property 6: Static Site Generation Correctness
+### Property 5: Static Site Generation Correctness
 
 *For any* valid portfolio with N units and M evidences, the generator SHALL create exactly N+M+7 pages (cover, index, intro, objectives, units, evidences, reflection, conclusion, annexes) with valid HTML.
 
 **Validates: Requirements 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.12**
 
-### Property 7: Template Rendering with Data Interpolation
+### Property 6: Template Rendering with Data Interpolation
 
 *For any* valid template and data object, rendering SHALL produce valid HTML with all data fields correctly interpolated and special characters escaped.
 
 **Validates: Requirements 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10**
 
-### Property 8: Design System Consistency
-
-*For any* rendered page, the HTML SHALL contain design system CSS classes (navy colors, serif fonts, sharp corners) and semantic HTML structure (header, nav, main, article, footer).
-
-**Validates: Requirements 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10**
-
-### Property 9: Attachment Handling and URL Generation
-
-*For any* valid attachment, copying to output SHALL succeed and the generated URL SHALL be relative, properly escaped, and safe for use in HTML.
-
-**Validates: Requirements 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9**
-
-### Property 10: Navigation Link Validity
+### Property 7: Navigation Link Validity
 
 *For any* valid portfolio, all generated pages SHALL have navigation links to all major sections, and all links SHALL use valid relative URLs pointing to existing pages.
 
 **Validates: Requirements 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8**
 
-### Property 11: Sitemap Completeness
+### Property 8: Attachment Handling and URL Generation
 
-*For any* valid portfolio with N pages, the generated sitemap.xml SHALL contain exactly N entries with valid URLs, proper XML structure, and conform to the sitemap protocol.
+*For any* valid attachment, copying to output SHALL succeed and the generated URL SHALL be relative, properly escaped, and safe for use in HTML.
 
-**Validates: Requirements 12.1, 12.2, 12.3, 12.4, 12.5**
+**Validates: Requirements 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9**
 
-### Property 12: SEO Metadata Presence
-
-*For any* rendered page, the HTML head SHALL contain all required meta tags (title, description, keywords, og:*, canonical) with appropriate content.
-
-**Validates: Requirements 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8**
-
-### Property 13: Accessibility Compliance
-
-*For any* rendered page, the HTML SHALL use semantic structure (proper heading hierarchy, alt text on images, descriptive link text, associated labels), have color contrast ≥4.5:1, and include skip navigation links.
-
-**Validates: Requirements 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10, 14.11, 14.12, 14.13**
-
-### Property 14: Responsive Design Media Queries
-
-*For any* rendered page, the CSS SHALL contain media queries for mobile (320px), tablet (768px), and desktop (1024px+) breakpoints with appropriate layout adaptations.
-
-**Validates: Requirements 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8**
-
-### Property 15: Performance Optimization
-
-*For any* build, the generated HTML and CSS files SHALL be minified, images SHALL be optimized, and the build process SHALL complete in <5 seconds for typical portfolios.
-
-**Validates: Requirements 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7**
-
-### Property 16: Error Handling and Reporting
+### Property 9: Error Handling and Reporting
 
 *For any* error condition (missing file, invalid YAML, bad path, missing attachment), the build process SHALL report an error with context (file name, line number, field path) to aid debugging.
 
 **Validates: Requirements 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 17.8**
 
-### Property 17: Build Configuration Application
+### Property 10: Build Configuration Application
 
-*For any* valid configuration, the build process SHALL use the specified source file, output directory, design system path, and build mode (development or production).
+*For any* valid configuration, the build process SHALL use the specified source file, output directory, and build mode (development or production).
 
 **Validates: Requirements 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7, 18.8**
 
-### Property 18: Markdown to HTML Conversion
-
-*For any* valid Markdown content, parsing SHALL produce valid HTML with correct formatting (headings, bold, italic, lists, code blocks, links, images) and escaped HTML to prevent injection.
-
-**Validates: Requirements 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, 21.10**
-
-### Property 19: Data Consistency Across Build
+### Property 11: Data Consistency Across Build
 
 *For any* valid portfolio, all referenced attachments SHALL exist in the output directory, all navigation links SHALL point to existing pages, and all internal URLs SHALL be valid and relative.
 
 **Validates: Requirements 22.1, 22.2, 22.3, 22.4, 22.5, 22.6**
 
-### Property 20: Internationalization Support
-
-*For any* portfolio with language="es", Spanish labels and date formatting SHALL be used. For language="en", English labels and date formatting SHALL be used.
-
-**Validates: Requirements 23.1, 23.2, 23.3, 23.4, 23.5**
-
-### Property 21: Parser and Serializer Round-Trip
+### Property 12: Parser and Serializer Round-Trip
 
 *For any* valid PortfolioData object, serializing to YAML then parsing back SHALL produce an equivalent object with identical structure and content (round-trip property).
 
 **Validates: Requirements 24.1, 24.2, 24.3, 24.4, 24.5, 26.1, 26.2, 26.3, 26.4, 26.5, 26.6**
 
-### Property 22: Build Reproducibility
+### Property 13: Build Reproducibility
 
 *For any* valid portfolio, running the build process twice with identical input SHALL produce identical output files with the same content and structure.
 
 **Validates: Requirements 25.1, 25.2, 25.3, 25.4**
-
-### Property 23: Deployment File Presence
-
-*For any* production build, the output directory SHALL contain all necessary deployment files (.nojekyll, robots.txt, sitemap.xml) and all external resources SHALL use HTTPS URLs.
-
-**Validates: Requirements 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7**
 
 ## Error Handling
 
@@ -850,18 +764,6 @@ if (!validationResult.isValid) {
 **Response**: Build fails with security warning
 **Recovery**: User corrects path to be relative and within allowed directories
 
-### Error Scenario 4: Invalid File Type
-
-**Condition**: Attachment file type doesn't match declared type
-**Response**: Build warns but continues (non-fatal)
-**Recovery**: User corrects file type in portfolio.yaml or replaces file
-
-### Error Scenario 5: Encoding Issues
-
-**Condition**: Attachment or content contains invalid UTF-8
-**Response**: Build fails with encoding error and file path
-**Recovery**: User re-encodes file to UTF-8 or fixes content
-
 ## Testing Strategy
 
 ### Unit Testing Approach
@@ -871,7 +773,7 @@ if (!validationResult.isValid) {
 - Path validation: Traversal attempts, absolute paths, null bytes
 - Data transformation: YAML to objects, field mapping
 - URL generation: Safe URL encoding, relative paths
-- Component rendering: Template interpolation, design system application
+- Component rendering: Template interpolation
 
 **Key Test Cases**:
 - Valid portfolio with all 5 units
@@ -879,75 +781,8 @@ if (!validationResult.isValid) {
 - Portfolio with invalid unit numbers
 - Attachment paths with `..` (should fail)
 - Attachment paths with absolute paths (should fail)
-- Large attachment files (>100MB)
-- Special characters in filenames
 - Missing attachment files
 - Invalid YAML syntax
-
-### Property-Based Testing Approach
-
-**Property Test Library**: fast-check (JavaScript/TypeScript)
-
-**Properties to Test**:
-1. **Data Validation Idempotence**: Validating same data twice produces same result
-2. **Path Safety**: No valid attachment path contains `..` or starts with `/`
-3. **Schema Preservation**: Deserialized data matches original YAML structure
-4. **URL Encoding**: All generated URLs are valid and decodable
-5. **Attachment Consistency**: Every referenced attachment exists in output
-
-**Example Property Tests**:
-```typescript
-// Property: Validation is deterministic
-fc.assert(
-  fc.property(fc.object(), (data) => {
-    const result1 = validator.validate(data)
-    const result2 = validator.validate(data)
-    return result1.isValid === result2.isValid
-  })
-)
-
-// Property: Path validation rejects traversal
-fc.assert(
-  fc.property(fc.string(), (path) => {
-    if (path.includes('..')) {
-      return !validateAttachmentPath(path)
-    }
-    return true
-  })
-)
-```
-
-### Integration Testing Approach
-
-**Test Scenarios**:
-- Full build process with valid portfolio
-- Build with multiple units and evidences
-- Build with various attachment types (PDF, images, code)
-- Build with Spanish content and special characters
-- Build with large portfolio (100+ evidences)
-- Incremental builds (rebuild after data changes)
-- GitHub Pages deployment simulation
-- Vercel deployment simulation
-
-## Performance Considerations
-
-### Build Performance
-
-- **Target**: Build completes in <5 seconds for typical portfolio (5 units, 50 evidences)
-- **Optimization**: Parallel file copying, template caching, CSS minification
-- **Monitoring**: Log build time and file count
-
-### Runtime Performance
-
-- **Target**: Page load <2 seconds on 4G connection
-- **Optimization**: Static HTML (no JavaScript required), CSS inlining for above-fold content, image optimization
-- **Monitoring**: Lighthouse scores, Core Web Vitals
-
-### Storage
-
-- **Target**: Generated site <50MB (including attachments)
-- **Optimization**: Attachment compression, CSS/HTML minification
-- **Monitoring**: Output directory size
 
 ## Security Considerations
 
@@ -1062,11 +897,16 @@ portfolio-project/
 
 ```bash
 npm run build:dev
+## Example Usage
+
+### Development Build
+
+```bash
+npm run build:dev
 # - Loads portfolio.yaml
 # - Validates schema
-# - Generates unminified HTML/CSS
+# - Generates HTML
 # - Outputs to ./dist
-# - Includes source maps
 ```
 
 ### Production Build
@@ -1075,11 +915,8 @@ npm run build:dev
 npm run build:prod
 # - Loads portfolio.yaml
 # - Validates schema
-# - Minifies HTML/CSS/JS
-# - Optimizes images
-# - Generates sitemap
+# - Minifies HTML/CSS
 # - Outputs to ./dist
-# - Ready for deployment
 ```
 
 ### Watch Mode (Development)
@@ -1091,44 +928,3 @@ npm run dev
 # - Rebuilds on file changes
 # - Serves on localhost:3000
 ```
-
-### Deployment
-
-```bash
-npm run deploy
-# - Runs production build
-# - Pushes dist/ to GitHub Pages or Vercel
-# - Triggers CI/CD pipeline
-```
-
-## Accessibility & SEO
-
-### Accessibility (WCAG 2.1 AA)
-
-- Semantic HTML structure (header, nav, main, article, footer)
-- ARIA labels for interactive elements
-- Alt text for all images
-- Color contrast ratio ≥ 4.5:1 for text
-- Keyboard navigation support
-- Focus indicators visible
-- Form labels associated with inputs
-- Skip navigation links
-
-### SEO
-
-- Meta tags (title, description, keywords)
-- Open Graph tags for social sharing
-- Structured data (Schema.org JSON-LD)
-- Sitemap.xml for search engines
-- robots.txt for crawl directives
-- Descriptive URLs and headings
-- Mobile-friendly responsive design
-- Fast page load times
-
-## Next Steps
-
-1. **Phase 2: Requirements Derivation** - Extract detailed requirements from this design
-2. **Phase 3: Task Creation** - Break requirements into implementable tasks
-3. **Phase 4: Implementation** - Build components and integrate
-4. **Phase 5: Testing** - Execute unit, property-based, and integration tests
-5. **Phase 6: Deployment** - Deploy to GitHub Pages or Vercel

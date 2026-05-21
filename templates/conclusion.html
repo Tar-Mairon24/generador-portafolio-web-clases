@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{metadata.idioma}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conclusión - {{metadata.titulo}}</title>
+  <meta name="description" content="Conclusión del portafolio de {{metadata.autor}}">
+  <meta name="keywords" content="conclusión, portafolio, {{metadata.materia}}">
+  <meta name="author" content="{{metadata.autor}}">
+  <meta property="og:title" content="Conclusión - {{metadata.titulo}}">
+  <meta property="og:description" content="Conclusión del portafolio de {{metadata.autor}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{baseUrl}}/conclusion/index.html">
+  <link rel="canonical" href="{{baseUrl}}/conclusion/index.html">
+  <link rel="stylesheet" href="{{baseUrl}}/assets/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  
+  <header class="page-header">
+    <nav class="page-navigation" aria-label="Navegación principal">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/introduccion/index.html" class="nav-link">Introducción</a></li>
+          <li><a href="{{baseUrl}}/objetivos/index.html" class="nav-link">Objetivos</a></li>
+          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link">Unidades</a></li>
+          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">Reflexión</a></li>
+          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link active">Conclusión</a></li>
+          <li><a href="{{baseUrl}}/anexos/index.html" class="nav-link">Anexos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <article class="page-content container">
+      <h1>{{conclusion.titulo}}</h1>
+      
+      <div class="section-content card mt-lg p-lg">
+        {{{conclusionHtml}}}
+      </div>
+
+      {{#if conclusion.subsecciones}}
+      <section class="subsections mt-3xl">
+        {{#each conclusion.subsecciones}}
+        <section class="subsection card mb-lg">
+          <div class="card-header">
+            <h2 class="mb-0">{{titulo}}</h2>
+          </div>
+          <div class="card-body subsection-content">
+            {{{contenidoHtml}}}
+          </div>
+        </section>
+        {{/each}}
+      </section>
+      {{/if}}
+
+      <section class="conclusion-summary card mt-lg">
+        <div class="card-header">
+          <h2 class="mb-0">Resumen del Aprendizaje</h2>
+        </div>
+        <div class="card-body summary-content">
+          <p class="mb-md">Este portafolio presenta el trabajo realizado durante el semestre {{metadata.semestre}} en {{metadata.materia}}.</p>
+          <p class="mb-md">A través de {{unidades.length}} unidades, se han desarrollado {{totalEvidences}} evidencias que demuestran el aprendizaje y progreso en los temas cubiertos.</p>
+          <p class="mb-0">Las reflexiones personales incluidas en cada unidad y evidencia muestran el pensamiento crítico y la capacidad de autoevaluación.</p>
+        </div>
+      </section>
+
+      <nav class="page-navigation-footer mt-3xl" aria-label="Navegación de página">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">← Anterior: Reflexión</a></li>
+          <li><a href="{{baseUrl}}/anexos/index.html" class="nav-link">Siguiente: Anexos →</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="mb-sm">&copy; {{currentYear}} {{metadata.autor}}. {{metadata.institucion}}.</p>
+      <p class="mb-lg">Portafolio de {{metadata.materia}}</p>
+      <nav class="footer-navigation">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/sitemap.xml" class="nav-link">Mapa del Sitio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

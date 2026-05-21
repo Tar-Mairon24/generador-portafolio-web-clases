@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="{{metadata.idioma}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anexos - {{metadata.titulo}}</title>
+  <meta name="description" content="Anexos del portafolio de {{metadata.autor}}">
+  <meta name="keywords" content="anexos, portafolio, {{metadata.materia}}">
+  <meta name="author" content="{{metadata.autor}}">
+  <meta property="og:title" content="Anexos - {{metadata.titulo}}">
+  <meta property="og:description" content="Anexos del portafolio de {{metadata.autor}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{baseUrl}}/anexos/index.html">
+  <link rel="canonical" href="{{baseUrl}}/anexos/index.html">
+  <link rel="stylesheet" href="{{baseUrl}}/assets/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  
+  <header class="page-header">
+    <nav class="page-navigation" aria-label="Navegación principal">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/introduccion/index.html" class="nav-link">Introducción</a></li>
+          <li><a href="{{baseUrl}}/objetivos/index.html" class="nav-link">Objetivos</a></li>
+          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link">Unidades</a></li>
+          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">Reflexión</a></li>
+          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link">Conclusión</a></li>
+          <li><a href="{{baseUrl}}/anexos/index.html" class="nav-link active">Anexos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <article class="page-content container">
+      <h1>Anexos</h1>
+      
+      {{#if anexos}}
+      <section class="annexes-list mt-lg">
+        {{#each anexos}}
+        <article class="card annex-item mb-lg">
+          <div class="card-header">
+            <h2 class="mb-0">{{titulo}}</h2>
+          </div>
+          <div class="card-body annex-content">
+            {{{contenidoHtml}}}
+          </div>
+
+          {{#if adjuntos}}
+          <section class="annex-attachments card mt-md">
+            <div class="card-header">
+              <h3 class="mb-0">Archivos Adjuntos</h3>
+            </div>
+            <div class="card-body">
+              <ul class="attachment-list">
+                {{#each adjuntos}}
+                <li class="attachment mb-md">
+                  <div class="attachment-icon">📎</div>
+                  <div class="attachment-info">
+                    <a href="{{baseUrl}}/attachments/{{attachmentUrl}}" class="attachment-name" download>
+                      {{nombre}}
+                    </a>
+                    {{#if descripcion}}
+                    <p class="attachment-meta mb-0">{{descripcion}}</p>
+                    {{/if}}
+                    {{#if tamaño}}
+                    <p class="attachment-meta mb-0">{{formatFileSize tamaño}}</p>
+                    {{/if}}
+                  </div>
+                </li>
+                {{/each}}
+              </ul>
+            </div>
+          </section>
+          {{/if}}
+        </article>
+        {{/each}}
+      </section>
+      {{else}}
+      <section class="no-annexes alert alert-info mt-lg">
+        <p class="mb-0">No hay anexos disponibles en este portafolio.</p>
+      </section>
+      {{/if}}
+
+      <section class="all-attachments card mt-3xl">
+        <div class="card-header">
+          <h2 class="mb-0">Todos los Archivos Adjuntos</h2>
+        </div>
+        <div class="card-body">
+          <p class="mb-lg">A continuación se listan todos los archivos adjuntos disponibles en el portafolio:</p>
+          
+          {{#if allAttachments}}
+          <ul class="all-attachments-list">
+            {{#each allAttachments}}
+            <li class="attachment mb-md">
+              <div class="attachment-icon">📎</div>
+              <div class="attachment-info">
+                <a href="{{baseUrl}}/attachments/{{attachmentUrl}}" class="attachment-name" download>
+                  {{nombre}}
+                </a>
+                {{#if descripcion}}
+                <p class="attachment-meta mb-0">{{descripcion}}</p>
+                {{/if}}
+                {{#if tamaño}}
+                <p class="attachment-meta mb-0">{{formatFileSize tamaño}}</p>
+                {{/if}}
+                <p class="attachment-source text-muted mb-0">
+                  <strong>Fuente:</strong> {{source}}
+                </p>
+              </div>
+            </li>
+            {{/each}}
+          </ul>
+          {{else}}
+          <p class="text-muted mb-0">No hay archivos adjuntos en este portafolio.</p>
+          {{/if}}
+        </div>
+      </section>
+
+      <nav class="page-navigation-footer mt-3xl" aria-label="Navegación de página">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link">← Anterior: Conclusión</a></li>
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Volver al Índice</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="mb-sm">&copy; {{currentYear}} {{metadata.autor}}. {{metadata.institucion}}.</p>
+      <p class="mb-lg">Portafolio de {{metadata.materia}}</p>
+      <nav class="footer-navigation">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/sitemap.xml" class="nav-link">Mapa del Sitio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

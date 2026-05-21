@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="{{metadata.idioma}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflexión Final - {{metadata.titulo}}</title>
+  <meta name="description" content="Reflexión final del portafolio de {{metadata.autor}}">
+  <meta name="keywords" content="reflexión, portafolio, {{metadata.materia}}">
+  <meta name="author" content="{{metadata.autor}}">
+  <meta property="og:title" content="Reflexión Final - {{metadata.titulo}}">
+  <meta property="og:description" content="Reflexión final del portafolio de {{metadata.autor}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{baseUrl}}/reflexion/index.html">
+  <link rel="canonical" href="{{baseUrl}}/reflexion/index.html">
+  <link rel="stylesheet" href="{{baseUrl}}/assets/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  
+  <header class="page-header">
+    <nav class="page-navigation" aria-label="Navegación principal">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/introduccion/index.html" class="nav-link">Introducción</a></li>
+          <li><a href="{{baseUrl}}/objetivos/index.html" class="nav-link">Objetivos</a></li>
+          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link">Unidades</a></li>
+          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link active">Reflexión</a></li>
+          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link">Conclusión</a></li>
+          <li><a href="{{baseUrl}}/anexos/index.html" class="nav-link">Anexos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <article class="page-content container">
+      <h1>{{reflexionFinal.titulo}}</h1>
+      
+      <div class="section-content card mt-lg p-lg">
+        {{{reflexionFinalHtml}}}
+      </div>
+
+      {{#if reflexionFinal.subsecciones}}
+      <section class="subsections mt-3xl">
+        {{#each reflexionFinal.subsecciones}}
+        <section class="subsection card mb-lg">
+          <div class="card-header">
+            <h2 class="mb-0">{{titulo}}</h2>
+          </div>
+          <div class="card-body subsection-content">
+            {{{contenidoHtml}}}
+          </div>
+        </section>
+        {{/each}}
+      </section>
+      {{/if}}
+
+      <section class="unit-reflections mt-3xl">
+        <h2>Reflexiones por Unidad</h2>
+        <div class="reflections-grid">
+          {{#each unidades}}
+          <article class="card reflection-card">
+            <div class="card-header">
+              <h3 class="mb-0">Unidad {{numero}}: {{titulo}}</h3>
+            </div>
+            <div class="card-body reflection-text">
+              {{{reflexionHtml}}}
+            </div>
+            <div class="card-footer">
+              <a href="{{baseUrl}}/unidades/unidad-{{numero}}/index.html" class="btn btn-secondary">
+                Ver Unidad Completa
+              </a>
+            </div>
+          </article>
+          {{/each}}
+        </div>
+      </section>
+
+      <nav class="page-navigation-footer mt-3xl" aria-label="Navegación de página">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link">← Anterior: Unidades</a></li>
+          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link">Siguiente: Conclusión →</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="mb-sm">&copy; {{currentYear}} {{metadata.autor}}. {{metadata.institucion}}.</p>
+      <p class="mb-lg">Portafolio de {{metadata.materia}}</p>
+      <nav class="footer-navigation">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/sitemap.xml" class="nav-link">Mapa del Sitio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

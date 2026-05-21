@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="{{metadata.idioma}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unidad {{unit.numero}}: {{unit.titulo}} - {{metadata.titulo}}</title>
+  <meta name="description" content="Unidad {{unit.numero}}: {{unit.titulo}} del portafolio de {{metadata.autor}}">
+  <meta name="keywords" content="unidad {{unit.numero}}, {{unit.titulo}}, portafolio, {{metadata.materia}}">
+  <meta name="author" content="{{metadata.autor}}">
+  <meta property="og:title" content="Unidad {{unit.numero}}: {{unit.titulo}} - {{metadata.titulo}}">
+  <meta property="og:description" content="Unidad {{unit.numero}}: {{unit.titulo}} del portafolio de {{metadata.autor}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{baseUrl}}/unidades/unidad-{{unit.numero}}/index.html">
+  <link rel="canonical" href="{{baseUrl}}/unidades/unidad-{{unit.numero}}/index.html">
+  <link rel="stylesheet" href="{{baseUrl}}/assets/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  
+  <header class="page-header">
+    <nav class="page-navigation" aria-label="Navegación principal">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/introduccion/index.html" class="nav-link">Introducción</a></li>
+          <li><a href="{{baseUrl}}/objetivos/index.html" class="nav-link">Objetivos</a></li>
+          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link active">Unidades</a></li>
+          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">Reflexión</a></li>
+          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link">Conclusión</a></li>
+          <li><a href="{{baseUrl}}/anexos/index.html" class="nav-link">Anexos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <article class="page-content container">
+      <h1>Unidad {{unit.numero}}: {{unit.titulo}}</h1>
+      
+      <section class="unit-header card mt-lg">
+        <div class="card-header">
+          <h2 class="mb-0">Descripción</h2>
+        </div>
+        <div class="card-body unit-description">
+          {{{unitDescriptionHtml}}}
+        </div>
+      </section>
+
+      <section class="unit-objectives card mt-lg">
+        <div class="card-header">
+          <h2 class="mb-0">Objetivos de la Unidad</h2>
+        </div>
+        <div class="card-body">
+          <ul class="objectives-list">
+            {{#each unit.objetivos}}
+            <li>{{this}}</li>
+            {{/each}}
+          </ul>
+        </div>
+      </section>
+
+      <section class="unit-evidences mt-lg">
+        <h2>Evidencias</h2>
+        <div class="evidences-grid">
+          {{#each unit.evidencias}}
+          <article class="card evidence-card">
+            <div class="card-header">
+              <h3 class="mb-0">
+                <a href="{{baseUrl}}/unidades/unidad-{{../unit.numero}}/evidencia-{{id}}/index.html">
+                  {{titulo}}
+                </a>
+              </h3>
+            </div>
+            <div class="card-body">
+              <p class="evidence-type mb-sm">
+                <strong>Tipo:</strong> 
+                {{#if (eq tipo 'tarea')}}Tarea{{/if}}
+                {{#if (eq tipo 'proyecto')}}Proyecto{{/if}}
+                {{#if (eq tipo 'anexo')}}Anexo{{/if}}
+              </p>
+              <p class="evidence-date mb-sm">
+                <strong>Fecha:</strong> {{formatDate fecha}}
+              </p>
+              <p class="evidence-description mb-lg">{{descripcion}}</p>
+              {{#if adjuntos}}
+              <p class="evidence-attachments text-muted mb-lg">
+                <strong>Adjuntos:</strong> {{adjuntos.length}} archivo{{#if (gt adjuntos.length 1)}}s{{/if}}
+              </p>
+              {{/if}}
+              <a href="{{baseUrl}}/unidades/unidad-{{../unit.numero}}/evidencia-{{id}}/index.html" class="btn">
+                Ver Evidencia
+              </a>
+            </div>
+          </article>
+          {{/each}}
+        </div>
+      </section>
+
+      <section class="unit-reflection card mt-lg">
+        <div class="card-header">
+          <h2 class="mb-0">Reflexión de la Unidad</h2>
+        </div>
+        <div class="card-body reflection-content">
+          {{{unitReflectionHtml}}}
+        </div>
+      </section>
+
+      <nav class="unit-navigation mt-3xl" aria-label="Navegación de unidades">
+        <ul class="nav-list">
+          {{#if (gt unit.numero 1)}}
+          <li>
+            <a href="{{baseUrl}}/unidades/unidad-{{subtract unit.numero 1}}/index.html" class="nav-link">
+              ← Unidad {{subtract unit.numero 1}}
+            </a>
+          </li>
+          {{/if}}
+          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link">Todas las Unidades</a></li>
+          {{#if (lt unit.numero 5)}}
+          <li>
+            <a href="{{baseUrl}}/unidades/unidad-{{add unit.numero 1}}/index.html" class="nav-link">
+              Unidad {{add unit.numero 1}} →
+            </a>
+          </li>
+          {{/if}}
+        </ul>
+      </nav>
+
+      <nav class="page-navigation-footer mt-lg" aria-label="Navegación de página">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">← Volver al Índice</a></li>
+          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">Siguiente: Reflexión →</a></li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="mb-sm">&copy; {{currentYear}} {{metadata.autor}}. {{metadata.institucion}}.</p>
+      <p class="mb-lg">Portafolio de {{metadata.materia}}</p>
+      <nav class="footer-navigation">
+        <ul class="nav-list">
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/sitemap.xml" class="nav-link">Mapa del Sitio</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
