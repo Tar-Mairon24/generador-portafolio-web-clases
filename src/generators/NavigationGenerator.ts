@@ -201,7 +201,6 @@ export class NavigationGenerator {
 
   /**
    * Generate breadcrumb navigation for a page
-   * @param portfolio - Portfolio data
    * @param pageType - Type of page
    * @param unit - Unit data (optional)
    * @param evidence - Evidence data (optional)
@@ -365,50 +364,6 @@ export class NavigationGenerator {
     portfolio: PortfolioData
   ): { html: string; errors: LinkValidationError[] } {
     return this.linkValidator.generateLinkHtml(link, portfolio)
-  }
-
-  /**
-   * Validate that all navigation links point to existing pages
-   * @param portfolio - Portfolio data
-   * @returns Array of validation errors (empty if all valid)
-   */
-  validateNavigationLinks(portfolio: PortfolioData): string[] {
-    const errors: string[] = []
-
-    // Check that all units exist
-    for (let i = 1; i <= 5; i++) {
-      const unit = portfolio.unidades.find((u) => u.numero === i)
-      if (!unit) {
-        errors.push(`Missing unit ${i}`)
-      }
-    }
-
-    // Check that all evidences have unique IDs within their units
-    for (const unit of portfolio.unidades) {
-      const evidenceIds = new Set<string>()
-      for (const evidence of unit.evidencias) {
-        if (evidenceIds.has(evidence.id)) {
-          errors.push(`Duplicate evidence ID "${evidence.id}" in unit ${unit.numero}`)
-        }
-        evidenceIds.add(evidence.id)
-      }
-    }
-
-    // Check that required sections exist
-    if (!portfolio.introduccion) {
-      errors.push('Missing introduccion section')
-    }
-    if (!portfolio.objetivos) {
-      errors.push('Missing objetivos section')
-    }
-    if (!portfolio.reflexionFinal) {
-      errors.push('Missing reflexionFinal section')
-    }
-    if (!portfolio.conclusion) {
-      errors.push('Missing conclusion section')
-    }
-
-    return errors
   }
 
   /**

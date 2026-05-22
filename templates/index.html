@@ -22,12 +22,11 @@
       <div class="container">
         <ul class="nav-list">
           <li><a href="{{baseUrl}}/index.html" class="nav-link active">Índice</a></li>
-          <li><a href="{{baseUrl}}/introduccion/index.html" class="nav-link">Introducción</a></li>
-          <li><a href="{{baseUrl}}/objetivos/index.html" class="nav-link">Objetivos</a></li>
-          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link">Unidades</a></li>
-          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">Reflexión</a></li>
-          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link">Conclusión</a></li>
-          <li><a href="{{baseUrl}}/anexos/index.html" class="nav-link">Anexos</a></li>
+          <li><a href="{{baseUrl}}/introduction.html" class="nav-link">Introducción</a></li>
+          <li><a href="{{baseUrl}}/objectives.html" class="nav-link">Objetivos</a></li>
+          <li><a href="{{baseUrl}}/reflection.html" class="nav-link">Reflexión</a></li>
+          <li><a href="{{baseUrl}}/conclusion.html" class="nav-link">Conclusión</a></li>
+          <li><a href="{{baseUrl}}/annexes.html" class="nav-link">Anexos</a></li>
         </ul>
       </div>
     </nav>
@@ -45,42 +44,31 @@
           <nav class="toc-navigation" aria-label="Tabla de contenidos">
             <ol class="toc-list">
               <li>
-                <a href="{{baseUrl}}/introduccion/index.html">Introducción</a>
+                <a href="{{baseUrl}}/introduction.html">Introducción</a>
               </li>
               <li>
-                <a href="{{baseUrl}}/objetivos/index.html">Objetivos</a>
+                <a href="{{baseUrl}}/objectives.html">Objetivos</a>
               </li>
               <li>
-                <a href="{{baseUrl}}/unidades/index.html">Unidades</a>
+                <a href="{{baseUrl}}/index.html">Unidades</a>
                 <ol class="toc-sublist">
                   {{#each unidades}}
                   <li>
-                    <a href="{{baseUrl}}/unidades/unidad-{{numero}}/index.html">
+                    <a href="{{baseUrl}}/unidad-{{numero}}/index.html">
                       Unidad {{numero}}: {{titulo}}
                     </a>
-                    {{#if evidencias}}
-                    <ol class="toc-sublist">
-                      {{#each evidencias}}
-                      <li>
-                        <a href="{{baseUrl}}/unidades/unidad-{{../numero}}/evidencia-{{id}}/index.html">
-                          {{titulo}}
-                        </a>
-                      </li>
-                      {{/each}}
-                    </ol>
-                    {{/if}}
                   </li>
                   {{/each}}
                 </ol>
               </li>
               <li>
-                <a href="{{baseUrl}}/reflexion/index.html">Reflexión Final</a>
+                <a href="{{baseUrl}}/reflection.html">Reflexión Final</a>
               </li>
               <li>
-                <a href="{{baseUrl}}/conclusion/index.html">Conclusión</a>
+                <a href="{{baseUrl}}/conclusion.html">Conclusión</a>
               </li>
               <li>
-                <a href="{{baseUrl}}/anexos/index.html">Anexos</a>
+                <a href="{{baseUrl}}/annexes.html">Anexos</a>
               </li>
             </ol>
           </nav>
@@ -94,7 +82,7 @@
           <article class="card unit-card">
             <div class="card-header">
               <h3 class="mb-0">
-                <a href="{{baseUrl}}/unidades/unidad-{{numero}}/index.html">
+                <a href="{{baseUrl}}/unidad-{{numero}}/index.html">
                   Unidad {{numero}}: {{titulo}}
                 </a>
               </h3>
@@ -104,7 +92,7 @@
               <p class="unit-evidence-count text-muted mb-lg">
                 {{evidencias.length}} evidencia{{#if (gt evidencias.length 1)}}s{{/if}}
               </p>
-              <a href="{{baseUrl}}/unidades/unidad-{{numero}}/index.html" class="btn">
+              <a href="{{baseUrl}}/unidad-{{numero}}/index.html" class="btn">
                 Ver Unidad
               </a>
             </div>

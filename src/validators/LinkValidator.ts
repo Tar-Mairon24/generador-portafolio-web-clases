@@ -177,7 +177,6 @@ export class LinkValidator {
    */
   validateEvidenceNavigationLinks(
     evidence: Evidence,
-    unit: Unit,
     portfolio: PortfolioData,
     navigationItems: NavItem[]
   ): LinkValidationResult {

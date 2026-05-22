@@ -3,15 +3,14 @@
  * Safely manages file references and validates attachment paths for security
  */
 
-import { existsSync, statSync } from 'fs'
-import { resolve, normalize, isAbsolute } from 'path'
+import { existsSync } from 'fs'
+import { resolve } from 'path'
 import { Attachment } from '../types/portfolio'
 import {
   ValidationError,
   PathValidationResult,
   AttachmentPathValidation,
-  FileTypeValidationResult,
-  ErrorSeverity
+  FileTypeValidationResult
 } from '../types/validation'
 import { FileTypeValidator } from '../validators/FileTypeValidator.js'
 
@@ -35,7 +34,7 @@ export class AttachmentHandler {
   }
 
   /** Maximum file size in bytes (100MB) */
-  private static readonly MAX_FILE_SIZE = 100 * 1024 * 1024
+  // private static readonly MAX_FILE_SIZE = 100 * 1024 * 1024
 
   /**
    * Validates an attachment path for security and safety
@@ -292,30 +291,6 @@ export class AttachmentHandler {
     }
 
     return normalized
-  }
-
-  /**
-   * Gets the file extension from a filename
-   *
-   * @param filename - The filename to extract extension from
-   * @returns The file extension including the dot (e.g., ".pdf")
-   */
-  private static getFileExtension(filename: string): string {
-    const lastDotIndex = filename.lastIndexOf('.')
-    if (lastDotIndex === -1) {
-      return ''
-    }
-    return filename.substring(lastDotIndex).toLowerCase()
-  }
-
-  /**
-   * Checks if a file extension is executable
-   *
-   * @param extension - The file extension to check
-   * @returns true if extension is executable, false otherwise
-   */
-  private static isExecutableFile(extension: string): boolean {
-    return AttachmentHandler.EXECUTABLE_EXTENSIONS.includes(extension.toLowerCase())
   }
 
   /**

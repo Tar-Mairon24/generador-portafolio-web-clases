@@ -117,8 +117,10 @@ export class DesignSystemRenderer {
 
       return array
         .map((item, index) => {
-          const itemData = {
+          // Create item data by spreading both the original data and the item properties
+          const itemData: PageData = {
             ...data,
+            ...item,
             this: item,
             '@index': index,
             '@first': index === 0,
@@ -140,6 +142,21 @@ export class DesignSystemRenderer {
         return content
       }
       return ''
+    })
+
+    // Handle triple brace unescaped HTML interpolation {{{variable}}}
+    result = result.replace(/\{\{\{([^}]+)\}\}\}/g, (_match, key) => {
+      const trimmedKey = key.trim()
+
+      // Handle nested properties like {{{metadata.titulo}}}
+      const value = this.getNestedValue(data, trimmedKey)
+
+      if (value === undefined || value === null) {
+        return '' // Return empty string for null/undefined
+      }
+
+      // Return unescaped HTML (for pre-rendered content like Markdown)
+      return String(value)
     })
 
     // Handle simple variable interpolation {{variable}}

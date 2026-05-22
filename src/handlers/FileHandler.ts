@@ -4,7 +4,7 @@
  */
 
 import { copyFileSync, mkdirSync, existsSync, statSync } from 'fs'
-import { resolve, dirname, extname, basename } from 'path'
+import { resolve, extname, basename } from 'path'
 import { Attachment } from '../types/portfolio'
 import { ValidationError, ErrorSeverity } from '../types/validation'
 

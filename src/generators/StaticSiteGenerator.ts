@@ -4,13 +4,13 @@
  */
 
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'fs'
-import { resolve, join } from 'path'
-import { PortfolioData, Unit, Evidence, Annex } from '../types/portfolio.js'
+import { resolve } from 'path'
+import { PortfolioData, Unit, Evidence } from '../types/portfolio.js'
 import { DesignSystem } from '../types/design.js'
 import { DesignSystemRenderer } from '../renderers/DesignSystemRenderer.js'
-import { NavigationGenerator } from './NavigationGenerator.js'
 import { FileHandler } from '../handlers/FileHandler.js'
 import { AssetCopier } from '../handlers/AssetCopier.js'
+import { MarkdownParser } from '../parsers/MarkdownParser.js'
 
 /**
  * Result of site generation
@@ -30,8 +30,6 @@ export interface GenerationResult {
  */
 export class StaticSiteGenerator {
   private renderer: DesignSystemRenderer
-  private navigationGenerator: NavigationGenerator
-  private designSystem: DesignSystem
   private outputDir: string
   private templatesDir: string
   private sourceDir: string
@@ -42,12 +40,10 @@ export class StaticSiteGenerator {
     templatesDir: string = './templates',
     sourceDir: string = '.'
   ) {
-    this.designSystem = designSystem
     this.outputDir = outputDir
     this.templatesDir = templatesDir
     this.sourceDir = sourceDir
     this.renderer = new DesignSystemRenderer(designSystem, '')
-    this.navigationGenerator = new NavigationGenerator()
   }
 
   /**
@@ -196,10 +192,10 @@ export class StaticSiteGenerator {
 
         // Generate evidence pages for this unit
         for (const evidence of unit.evidencias) {
-          const evidenceResult = await this.generateEvidencePage(evidence, unit, portfolio)
+          const evidenceResult = await this.generateEvidencePage(evidence, unit)
           if (evidenceResult.success) {
             result.count++
-            result.files.push(`unidad-${unit.numero}/evidencia-${evidence.id}.html`)
+            result.files.push(`unidad-${unit.numero}/evidencia-${evidence.id}/index.html`)
           } else {
             result.errors.push(...evidenceResult.errors)
           }
@@ -253,11 +249,7 @@ export class StaticSiteGenerator {
       const template = readFileSync(templatePath, 'utf-8')
 
       const data = {
-        titulo: portfolio.metadata.titulo,
-        autor: portfolio.metadata.autor,
-        materia: portfolio.metadata.materia,
-        institucion: portfolio.metadata.institucion,
-        semestre: portfolio.metadata.semestre,
+        metadata: portfolio.metadata,
         portada: portfolio.portada,
       }
 
@@ -289,12 +281,17 @@ export class StaticSiteGenerator {
       const template = readFileSync(templatePath, 'utf-8')
 
       const data = {
+        metadata: portfolio.metadata,
         titulo: portfolio.metadata.titulo,
         indice: portfolio.indice,
         unidades: portfolio.unidades.map((u) => ({
           numero: u.numero,
           titulo: u.titulo,
           descripcion: u.descripcion,
+          evidencias: u.evidencias.map((e) => ({
+            id: e.id,
+            titulo: e.titulo,
+          })),
         })),
       }
 
@@ -325,9 +322,15 @@ export class StaticSiteGenerator {
       const templatePath = resolve(this.templatesDir, 'introduction.html')
       const template = readFileSync(templatePath, 'utf-8')
 
+      // Convert Markdown content to HTML
+      const introduccionHtml = MarkdownParser.parse(portfolio.introduccion.contenido)
+
       const data = {
-        titulo: portfolio.introduccion.titulo,
-        contenido: portfolio.introduccion.contenido,
+        metadata: portfolio.metadata,
+        introduccion: portfolio.introduccion,
+        introduccionHtml,
+        baseUrl: '',
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)
@@ -357,9 +360,16 @@ export class StaticSiteGenerator {
       const templatePath = resolve(this.templatesDir, 'objectives.html')
       const template = readFileSync(templatePath, 'utf-8')
 
+      // Convert Markdown content to HTML
+      const objetivosHtml = MarkdownParser.parse(portfolio.objetivos.contenido)
+
       const data = {
-        titulo: portfolio.objetivos.titulo,
-        contenido: portfolio.objetivos.contenido,
+        metadata: portfolio.metadata,
+        objetivos: portfolio.objetivos,
+        objetivosHtml,
+        unidades: portfolio.unidades,
+        baseUrl: '',
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)
@@ -380,7 +390,7 @@ export class StaticSiteGenerator {
   /**
    * Generate unit page
    * @param unit - Unit data
-   * @param portfolio - Portfolio data (for navigation)
+   * @param portfolio - Portfolio data (for metadata and context)
    * @returns Result object with success status
    */
   private async generateUnitPage(
@@ -391,18 +401,31 @@ export class StaticSiteGenerator {
       const templatePath = resolve(this.templatesDir, 'unit.html')
       const template = readFileSync(templatePath, 'utf-8')
 
+      // Convert Markdown content to HTML
+      const unitDescriptionHtml = MarkdownParser.parse(unit.descripcion)
+      const unitReflectionHtml = MarkdownParser.parse(unit.reflexion)
+
       const data = {
-        numero: unit.numero,
-        titulo: unit.titulo,
-        descripcion: unit.descripcion,
-        objetivos: unit.objetivos,
-        reflexion: unit.reflexion,
-        evidencias: unit.evidencias.map((e) => ({
-          id: e.id,
-          titulo: e.titulo,
-          tipo: e.tipo,
-          fecha: e.fecha,
-        })),
+        metadata: portfolio.metadata,
+        unit: {
+          numero: unit.numero,
+          titulo: unit.titulo,
+          descripcion: unit.descripcion,
+          objetivos: unit.objetivos,
+          reflexion: unit.reflexion,
+          evidencias: unit.evidencias.map((e) => ({
+            id: e.id,
+            titulo: e.titulo,
+            tipo: e.tipo,
+            fecha: e.fecha,
+            descripcion: e.descripcion,
+            adjuntos: e.adjuntos,
+          })),
+        },
+        unitDescriptionHtml,
+        unitReflectionHtml,
+        baseUrl: '',
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)
@@ -428,33 +451,71 @@ export class StaticSiteGenerator {
    * Generate evidence page
    * @param evidence - Evidence data
    * @param unit - Parent unit
-   * @param portfolio - Portfolio data (for navigation)
    * @returns Result object with success status
    */
   private async generateEvidencePage(
     evidence: Evidence,
-    unit: Unit,
-    portfolio: PortfolioData
+    unit: Unit
   ): Promise<{ success: boolean; errors: string[] }> {
     try {
       const templatePath = resolve(this.templatesDir, 'evidence.html')
       const template = readFileSync(templatePath, 'utf-8')
 
+      // Convert Markdown content to HTML
+      const evidenceContentHtml = MarkdownParser.parse(evidence.contenido)
+      const reflexionPersonalHtml = evidence.reflexionPersonal 
+        ? MarkdownParser.parse(evidence.reflexionPersonal)
+        : ''
+
+      // Format date for display
+      const formattedDate = new Date(evidence.fecha).toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+
+      // Format evidence type for display
+      const tipoDisplay = {
+        tarea: 'Tarea',
+        proyecto: 'Proyecto',
+        anexo: 'Anexo',
+      }[evidence.tipo] || evidence.tipo
+
       const data = {
-        id: evidence.id,
-        titulo: evidence.titulo,
-        tipo: evidence.tipo,
-        fecha: evidence.fecha,
-        descripcion: evidence.descripcion,
-        contenido: evidence.contenido,
-        reflexionPersonal: evidence.reflexionPersonal || '',
-        adjuntos: evidence.adjuntos.map((a) => ({
-          nombre: a.nombre,
-          ruta: a.ruta,
-          tipo: a.tipo,
-          descripcion: a.descripcion || '',
-        })),
-        unitNumero: unit.numero,
+        metadata: {
+          titulo: '',
+          autor: '',
+          materia: '',
+          institucion: '',
+          semestre: '',
+          idioma: 'es',
+        },
+        evidence: {
+          id: evidence.id,
+          titulo: evidence.titulo,
+          tipo: evidence.tipo,
+          tipoDisplay: tipoDisplay,
+          fecha: evidence.fecha,
+          formattedDate: formattedDate,
+          descripcion: evidence.descripcion,
+          contenido: evidence.contenido,
+          reflexionPersonal: evidence.reflexionPersonal || '',
+          adjuntos: evidence.adjuntos.map((a) => ({
+            nombre: a.nombre,
+            ruta: a.ruta,
+            tipo: a.tipo,
+            descripcion: a.descripcion || '',
+            tamaño: a.tamaño,
+          })),
+        },
+        unit: {
+          numero: unit.numero,
+          titulo: unit.titulo,
+        },
+        evidenceContentHtml,
+        reflexionPersonalHtml,
+        baseUrl: '',
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)
@@ -462,8 +523,13 @@ export class StaticSiteGenerator {
         return { success: false, errors: renderResult.errors }
       }
 
-      const unitDir = resolve(this.outputDir, `unidad-${unit.numero}`)
-      const outputPath = resolve(unitDir, `evidencia-${evidence.id}.html`)
+      // Create evidence subdirectory
+      const evidenceDir = resolve(this.outputDir, `unidad-${unit.numero}`, `evidencia-${evidence.id}`)
+      if (!existsSync(evidenceDir)) {
+        mkdirSync(evidenceDir, { recursive: true })
+      }
+
+      const outputPath = resolve(evidenceDir, 'index.html')
       writeFileSync(outputPath, renderResult.html, 'utf-8')
 
       return { success: true, errors: [] }
@@ -490,9 +556,22 @@ export class StaticSiteGenerator {
       const templatePath = resolve(this.templatesDir, 'reflection.html')
       const template = readFileSync(templatePath, 'utf-8')
 
+      // Convert Markdown content to HTML
+      const reflexionFinalHtml = MarkdownParser.parse(portfolio.reflexionFinal.contenido)
+
+      // Convert unit reflections to HTML
+      const unidadesWithHtml = portfolio.unidades.map((unit) => ({
+        ...unit,
+        reflexionHtml: MarkdownParser.parse(unit.reflexion),
+      }))
+
       const data = {
-        titulo: portfolio.reflexionFinal.titulo,
-        contenido: portfolio.reflexionFinal.contenido,
+        metadata: portfolio.metadata,
+        reflexionFinal: portfolio.reflexionFinal,
+        reflexionFinalHtml,
+        unidades: unidadesWithHtml,
+        baseUrl: '',
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)
@@ -522,9 +601,20 @@ export class StaticSiteGenerator {
       const templatePath = resolve(this.templatesDir, 'conclusion.html')
       const template = readFileSync(templatePath, 'utf-8')
 
+      // Convert Markdown content to HTML
+      const conclusionHtml = MarkdownParser.parse(portfolio.conclusion.contenido)
+
+      // Calculate total evidences
+      const totalEvidences = portfolio.unidades.reduce((sum, unit) => sum + unit.evidencias.length, 0)
+
       const data = {
-        titulo: portfolio.conclusion.titulo,
-        contenido: portfolio.conclusion.contenido,
+        metadata: portfolio.metadata,
+        conclusion: portfolio.conclusion,
+        conclusionHtml,
+        unidades: portfolio.unidades,
+        totalEvidences,
+        baseUrl: '',
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)
@@ -554,13 +644,50 @@ export class StaticSiteGenerator {
       const templatePath = resolve(this.templatesDir, 'annexes.html')
       const template = readFileSync(templatePath, 'utf-8')
 
+      // Convert Markdown content to HTML for each annex
+      const anexosWithHtml = portfolio.anexos.map((a) => ({
+        titulo: a.titulo,
+        contenido: a.contenido,
+        contenidoHtml: MarkdownParser.parse(a.contenido),
+        adjuntos: a.adjuntos || [],
+      }))
+
+      // Collect all attachments from all units, evidences, and annexes
+      const allAttachments = []
+      
+      // Collect from units and evidences
+      for (const unit of portfolio.unidades) {
+        for (const evidence of unit.evidencias) {
+          for (const attachment of evidence.adjuntos) {
+            allAttachments.push({
+              ...attachment,
+              source: `Unidad ${unit.numero} - ${evidence.titulo}`,
+              attachmentUrl: attachment.nombre,
+            })
+          }
+        }
+      }
+
+      // Collect from annexes
+      for (const annex of portfolio.anexos) {
+        if (annex.adjuntos) {
+          for (const attachment of annex.adjuntos) {
+            allAttachments.push({
+              ...attachment,
+              source: `Anexo: ${annex.titulo}`,
+              attachmentUrl: attachment.nombre,
+            })
+          }
+        }
+      }
+
       const data = {
+        metadata: portfolio.metadata,
         titulo: 'Anexos',
-        anexos: portfolio.anexos.map((a) => ({
-          titulo: a.titulo,
-          contenido: a.contenido,
-          adjuntos: a.adjuntos || [],
-        })),
+        anexos: anexosWithHtml,
+        allAttachments,
+        baseUrl: '',
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)

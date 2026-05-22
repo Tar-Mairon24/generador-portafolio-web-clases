@@ -4,7 +4,6 @@
  */
 
 import { Attachment, ValidationError } from '../types/index.js'
-import { ErrorSeverity } from '../types/validation.js'
 import * as fs from 'fs'
 import * as path from 'path'
 

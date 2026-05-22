@@ -74,7 +74,7 @@ export class MarkdownParser {
         const level = headingMatch[1].length
         const content = headingMatch[2]
         processedLines.push(
-          `<h${level}>${this.processInlineMarkdown(content, inlineCode)}</h${level}>`
+          `<h${level}>${this.processInlineMarkdown(content)}</h${level}>`
         )
         continue
       }
@@ -113,7 +113,7 @@ export class MarkdownParser {
         listType = null
       }
 
-      processedLines.push(`<p>${this.processInlineMarkdown(line, inlineCode)}</p>`)
+      processedLines.push(`<p>${this.processInlineMarkdown(line)}</p>`)
     }
 
     // Handle any remaining list items
@@ -181,18 +181,8 @@ export class MarkdownParser {
   /**
    * Process inline Markdown (bold, italic, links, images)
    */
-  private static processInlineMarkdown(
-    content: string,
-    inlineCode: string[]
-  ): string {
+  private static processInlineMarkdown(content: string): string {
     let result = content
-
-    // Protect inline code placeholders from further processing
-    const inlineCodePlaceholders: string[] = []
-    result = result.replace(/__INLINE_CODE_\d+__/g, (match) => {
-      inlineCodePlaceholders.push(match)
-      return `__PROTECTED_INLINE_CODE_${inlineCodePlaceholders.length - 1}__`
-    })
 
     // Process images first (before links, since images use similar syntax)
     result = this.processImages(result)
@@ -205,12 +195,6 @@ export class MarkdownParser {
 
     // Process italic
     result = this.processItalic(result)
-
-    // Restore inline code placeholders with actual HTML
-    result = result.replace(/__PROTECTED_INLINE_CODE_\d+__/g, (match) => {
-      const index = parseInt(match.match(/\d+/)![0])
-      return inlineCodePlaceholders[index]
-    })
 
     return result
   }
@@ -233,7 +217,7 @@ export class MarkdownParser {
    * Process links ([text](url))
    */
   private static processLinks(content: string): string {
-    return content.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, url) => {
+    return content.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, text, url) => {
       return `<a href="${url}">${text}</a>`
     })
   }
@@ -242,47 +226,9 @@ export class MarkdownParser {
    * Process images (![alt](url))
    */
   private static processImages(content: string): string {
-    return content.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (match, alt, url) => {
+    return content.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_match, alt, url) => {
       return `<img src="${url}" alt="${alt}" />`
     })
-  }
-
-  /**
-   * Escape HTML in content but preserve already-created tags
-   */
-  private static escapeHtmlExceptTags(text: string): string {
-    if (!text || typeof text !== 'string') {
-      return ''
-    }
-
-    // Temporarily replace our tags with placeholders
-    const tags: string[] = []
-    let result = text
-    
-    // Protect all HTML tags we created
-    result = result.replace(/<[^>]+>/g, (tag) => {
-      tags.push(tag)
-      return `__TAG_${tags.length - 1}__`
-    })
-
-    // Escape HTML
-    const htmlEscapeMap: Record<string, string> = {
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;',
-    }
-
-    result = result.replace(/[&<>"']/g, (char) => htmlEscapeMap[char] || char)
-
-    // Restore tags
-    result = result.replace(/__TAG_\d+__/g, (match) => {
-      const index = parseInt(match.match(/\d+/)![0])
-      return tags[index]
-    })
-
-    return result
   }
 
   /**
@@ -298,7 +244,7 @@ export class MarkdownParser {
 
     const tag = type === 'ul' ? 'ul' : 'ol'
     const listItems = items
-      .map((item) => `<li>${this.processInlineMarkdown(item, [])}</li>`)
+      .map((item) => `<li>${this.processInlineMarkdown(item)}</li>`)
       .join('\n')
 
     return `<${tag}>\n${listItems}\n</${tag}>`

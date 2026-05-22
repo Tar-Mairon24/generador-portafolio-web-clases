@@ -48,12 +48,10 @@
           </p>
           <p class="evidence-type mb-sm">
             <strong>Tipo:</strong> 
-            {{#if (eq evidence.tipo 'tarea')}}Tarea{{/if}}
-            {{#if (eq evidence.tipo 'proyecto')}}Proyecto{{/if}}
-            {{#if (eq evidence.tipo 'anexo')}}Anexo{{/if}}
+            {{evidence.tipoDisplay}}
           </p>
           <p class="evidence-date mb-0">
-            <strong>Fecha:</strong> {{formatDate evidence.fecha}}
+            <strong>Fecha:</strong> {{evidence.formattedDate}}
           </p>
         </div>
       </header>
@@ -105,7 +103,7 @@
                 <p class="attachment-meta mb-0">{{descripcion}}</p>
                 {{/if}}
                 {{#if tamaño}}
-                <p class="attachment-meta mb-0">{{formatFileSize tamaño}}</p>
+                <p class="attachment-meta mb-0">{{tamaño}}</p>
                 {{/if}}
               </div>
             </li>

@@ -5,7 +5,7 @@
  */
 
 import { copyFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'fs'
-import { resolve, relative, dirname } from 'path'
+import { resolve, relative } from 'path'
 import { ValidationError, ErrorSeverity } from '../types/validation'
 
 /**
@@ -134,7 +134,7 @@ export class AssetCopier {
       }
 
       // Recursively copy all files
-      AssetCopier.copyDirectoryRecursive(sourceDir, destinationDir, result)
+      AssetCopier.copyDirectoryRecursive(sourceDir, destinationDir, sourceDir, result)
 
       return result
     } catch (error) {
@@ -157,11 +157,13 @@ export class AssetCopier {
    *
    * @param sourceDir - Current source directory
    * @param destinationDir - Current destination directory
+   * @param originalSourceDir - Original source directory (for relative path calculation)
    * @param result - Result object to accumulate files and errors
    */
   private static copyDirectoryRecursive(
     sourceDir: string,
     destinationDir: string,
+    originalSourceDir: string,
     result: AssetCopyResult
   ): void {
     try {
@@ -190,7 +192,7 @@ export class AssetCopier {
           }
 
           // Recursively copy subdirectory
-          AssetCopier.copyDirectoryRecursive(sourcePath, destPath, result)
+          AssetCopier.copyDirectoryRecursive(sourcePath, destPath, originalSourceDir, result)
         } else if (entry.isFile()) {
           // Validate file type
           if (!AssetCopier.isAllowedAssetType(entry.name)) {
@@ -207,7 +209,7 @@ export class AssetCopier {
           try {
             copyFileSync(sourcePath, destPath)
             // Normalize path separators to forward slashes for consistency
-            const relativePath = relative(sourceDir, sourcePath)
+            const relativePath = relative(originalSourceDir, sourcePath)
             const normalizedPath = relativePath.replace(/\\/g, '/')
             result.copiedFiles.push(normalizedPath)
           } catch (error) {
