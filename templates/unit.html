@@ -10,9 +10,9 @@
   <meta property="og:title" content="Unidad {{unit.numero}}: {{unit.titulo}} - {{metadata.titulo}}">
   <meta property="og:description" content="Unidad {{unit.numero}}: {{unit.titulo}} del portafolio de {{metadata.autor}}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{baseUrl}}/unidades/unidad-{{unit.numero}}/index.html">
-  <link rel="canonical" href="{{baseUrl}}/unidades/unidad-{{unit.numero}}/index.html">
-  <link rel="stylesheet" href="{{baseUrl}}/assets/styles.css">
+  <meta property="og:url" content="{{baseUrl}}/unidad-{{unit.numero}}/index.html">
+  <link rel="canonical" href="{{baseUrl}}/unidad-{{unit.numero}}/index.html">
+  <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -21,13 +21,13 @@
     <nav class="page-navigation" aria-label="Navegación principal">
       <div class="container">
         <ul class="nav-list">
-          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
-          <li><a href="{{baseUrl}}/introduccion/index.html" class="nav-link">Introducción</a></li>
-          <li><a href="{{baseUrl}}/objetivos/index.html" class="nav-link">Objetivos</a></li>
-          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link active">Unidades</a></li>
-          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">Reflexión</a></li>
-          <li><a href="{{baseUrl}}/conclusion/index.html" class="nav-link">Conclusión</a></li>
-          <li><a href="{{baseUrl}}/anexos/index.html" class="nav-link">Anexos</a></li>
+          <li><a href="../contenido.html" class="nav-link">Índice</a></li>
+          <li><a href="../introduction.html" class="nav-link">Introducción</a></li>
+          <li><a href="../objectives.html" class="nav-link">Objetivos</a></li>
+          <li><a href="../contenido.html" class="nav-link active">Unidades</a></li>
+          <li><a href="../reflection.html" class="nav-link">Reflexión</a></li>
+          <li><a href="../conclusion.html" class="nav-link">Conclusión</a></li>
+          <li><a href="../annexes.html" class="nav-link">Anexos</a></li>
         </ul>
       </div>
     </nav>
@@ -66,28 +66,25 @@
           <article class="card evidence-card">
             <div class="card-header">
               <h3 class="mb-0">
-                <a href="{{baseUrl}}/unidades/unidad-{{../unit.numero}}/evidencia-{{id}}/index.html">
+                <a href="./evidencia-{{id}}/index.html">
                   {{titulo}}
                 </a>
               </h3>
             </div>
             <div class="card-body">
               <p class="evidence-type mb-sm">
-                <strong>Tipo:</strong> 
-                {{#if (eq tipo 'tarea')}}Tarea{{/if}}
-                {{#if (eq tipo 'proyecto')}}Proyecto{{/if}}
-                {{#if (eq tipo 'anexo')}}Anexo{{/if}}
+                <strong>Tipo:</strong> {{tipoDisplay}}
               </p>
               <p class="evidence-date mb-sm">
-                <strong>Fecha:</strong> {{formatDate fecha}}
+                <strong>Fecha:</strong> {{formattedDate}}
               </p>
               <p class="evidence-description mb-lg">{{descripcion}}</p>
               {{#if adjuntos}}
               <p class="evidence-attachments text-muted mb-lg">
-                <strong>Adjuntos:</strong> {{adjuntos.length}} archivo{{#if (gt adjuntos.length 1)}}s{{/if}}
+                <strong>Adjuntos:</strong> {{adjuntosCount}} archivo{{#if adjuntosPlural}}s{{/if}}
               </p>
               {{/if}}
-              <a href="{{baseUrl}}/unidades/unidad-{{../unit.numero}}/evidencia-{{id}}/index.html" class="btn">
+              <a href="./evidencia-{{id}}/index.html" class="btn">
                 Ver Evidencia
               </a>
             </div>
@@ -107,18 +104,18 @@
 
       <nav class="unit-navigation mt-3xl" aria-label="Navegación de unidades">
         <ul class="nav-list">
-          {{#if (gt unit.numero 1)}}
+          {{#if hasPreviousUnit}}
           <li>
-            <a href="{{baseUrl}}/unidades/unidad-{{subtract unit.numero 1}}/index.html" class="nav-link">
-              ← Unidad {{subtract unit.numero 1}}
+            <a href="../unidad-{{previousUnitNumber}}/index.html" class="nav-link">
+              ← Unidad {{previousUnitNumber}}
             </a>
           </li>
           {{/if}}
-          <li><a href="{{baseUrl}}/unidades/index.html" class="nav-link">Todas las Unidades</a></li>
-          {{#if (lt unit.numero 5)}}
+          <li><a href="../contenido.html" class="nav-link">Todas las Unidades</a></li>
+          {{#if hasNextUnit}}
           <li>
-            <a href="{{baseUrl}}/unidades/unidad-{{add unit.numero 1}}/index.html" class="nav-link">
-              Unidad {{add unit.numero 1}} →
+            <a href="../unidad-{{nextUnitNumber}}/index.html" class="nav-link">
+              Unidad {{nextUnitNumber}} →
             </a>
           </li>
           {{/if}}
@@ -127,8 +124,8 @@
 
       <nav class="page-navigation-footer mt-lg" aria-label="Navegación de página">
         <ul class="nav-list">
-          <li><a href="{{baseUrl}}/index.html" class="nav-link">← Volver al Índice</a></li>
-          <li><a href="{{baseUrl}}/reflexion/index.html" class="nav-link">Siguiente: Reflexión →</a></li>
+          <li><a href="../contenido.html" class="nav-link">← Volver al Índice</a></li>
+          <li><a href="../reflection.html" class="nav-link">Siguiente: Reflexión →</a></li>
         </ul>
       </nav>
     </article>
@@ -140,8 +137,8 @@
       <p class="mb-lg">Portafolio de {{metadata.materia}}</p>
       <nav class="footer-navigation">
         <ul class="nav-list">
-          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
-          <li><a href="{{baseUrl}}/sitemap.xml" class="nav-link">Mapa del Sitio</a></li>
+          <li><a href="../contenido.html" class="nav-link">Índice</a></li>
+          <li><a href="../sitemap.xml" class="nav-link">Mapa del Sitio</a></li>
         </ul>
       </nav>
     </div>

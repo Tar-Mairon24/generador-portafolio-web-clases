@@ -10,8 +10,8 @@
   <meta property="og:title" content="Índice - {{metadata.titulo}}">
   <meta property="og:description" content="Índice del portafolio de {{metadata.autor}}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{baseUrl}}/index.html">
-  <link rel="canonical" href="{{baseUrl}}/index.html">
+  <meta property="og:url" content="{{baseUrl}}/contenido.html">
+  <link rel="canonical" href="{{baseUrl}}/contenido.html">
   <link rel="stylesheet" href="{{baseUrl}}/assets/styles.css">
 </head>
 <body>
@@ -21,7 +21,8 @@
     <nav class="page-navigation" aria-label="Navegación principal">
       <div class="container">
         <ul class="nav-list">
-          <li><a href="{{baseUrl}}/index.html" class="nav-link active">Índice</a></li>
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Portada</a></li>
+          <li><a href="{{baseUrl}}/contenido.html" class="nav-link active">Índice</a></li>
           <li><a href="{{baseUrl}}/introduction.html" class="nav-link">Introducción</a></li>
           <li><a href="{{baseUrl}}/objectives.html" class="nav-link">Objetivos</a></li>
           <li><a href="{{baseUrl}}/reflection.html" class="nav-link">Reflexión</a></li>
@@ -44,13 +45,16 @@
           <nav class="toc-navigation" aria-label="Tabla de contenidos">
             <ol class="toc-list">
               <li>
+                <a href="{{baseUrl}}/index.html">Portada</a>
+              </li>
+              <li>
                 <a href="{{baseUrl}}/introduction.html">Introducción</a>
               </li>
               <li>
                 <a href="{{baseUrl}}/objectives.html">Objetivos</a>
               </li>
               <li>
-                <a href="{{baseUrl}}/index.html">Unidades</a>
+                <a href="{{baseUrl}}/contenido.html">Unidades</a>
                 <ol class="toc-sublist">
                   {{#each unidades}}
                   <li>
@@ -90,7 +94,7 @@
             <div class="card-body">
               <p class="unit-description mb-md">{{descripcion}}</p>
               <p class="unit-evidence-count text-muted mb-lg">
-                {{evidencias.length}} evidencia{{#if (gt evidencias.length 1)}}s{{/if}}
+                {{evidenciasCount}} evidencia{{#if isPlural}}s{{/if}}
               </p>
               <a href="{{baseUrl}}/unidad-{{numero}}/index.html" class="btn">
                 Ver Unidad
@@ -109,7 +113,8 @@
       <p class="mb-lg">Portafolio de {{metadata.materia}}</p>
       <nav class="footer-navigation">
         <ul class="nav-list">
-          <li><a href="{{baseUrl}}/index.html" class="nav-link">Índice</a></li>
+          <li><a href="{{baseUrl}}/index.html" class="nav-link">Portada</a></li>
+          <li><a href="{{baseUrl}}/contenido.html" class="nav-link">Índice</a></li>
           <li><a href="{{baseUrl}}/sitemap.xml" class="nav-link">Mapa del Sitio</a></li>
         </ul>
       </nav>

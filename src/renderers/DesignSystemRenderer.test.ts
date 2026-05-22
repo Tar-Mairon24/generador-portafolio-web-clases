@@ -163,7 +163,7 @@ describe('DesignSystemRenderer', () => {
       expect(result.html).toContain("It&#39;s a test")
     })
 
-    it('should escape forward slashes', async () => {
+    it('should not escape forward slashes', async () => {
       const template = '<p>{{text}}</p>'
       const data: PageData = {
         text: 'path/to/file',
@@ -171,7 +171,7 @@ describe('DesignSystemRenderer', () => {
 
       const result = await renderer.renderPage(template, data)
 
-      expect(result.html).toContain('path&#x2F;to&#x2F;file')
+      expect(result.html).toContain('path/to/file')
     })
   })
 
@@ -548,7 +548,7 @@ describe('DesignSystemRenderer', () => {
       const html = renderer.renderButton('Click Me', '/action')
 
       expect(html).toContain('Click Me')
-      expect(html).toContain('&#x2F;action') // Forward slash is escaped in HTML attributes
+      expect(html).toContain('/action')
       expect(html).toContain('ds-button')
     })
 
@@ -576,9 +576,7 @@ describe('DesignSystemRenderer', () => {
 
       const result = await renderer.renderPage(template, data)
 
-      // The baseUrl is /portfolio, and /page is appended, so we get /portfolio/page
-      // The first / is escaped to &#x2F;, but the second / in /page is not escaped in the interpolation
-      expect(result.html).toContain('&#x2F;portfolio/page')
+      expect(result.html).toContain('/portfolio/page')
     })
 
     it('should use existing base URL in data', async () => {
@@ -589,7 +587,7 @@ describe('DesignSystemRenderer', () => {
 
       const result = await renderer.renderPage(template, data)
 
-      expect(result.html).toContain('&#x2F;custom/page')
+      expect(result.html).toContain('/custom/page')
     })
 
     it('should add current year to data', async () => {

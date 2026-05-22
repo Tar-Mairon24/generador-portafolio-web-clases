@@ -1,4 +1,4 @@
-# Portfolio Website Generator - User Guide
+ # Portfolio Website Generator - User Guide
 
 A data-driven static site generator that transforms a single YAML file into a fully rendered portfolio website. Perfect for showcasing coursework across multiple units with homeworks, projects, and supporting materials.
 

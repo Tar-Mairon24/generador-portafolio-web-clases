@@ -45,7 +45,7 @@ export class NavigationGenerator {
     const navItems: NavItem[] = [
       {
         label: 'Portada',
-        url: '../index.html',
+        url: '../portada.html',
         isActive: currentPage === 'cover',
       },
       {

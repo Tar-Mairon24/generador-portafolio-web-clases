@@ -33,17 +33,20 @@ export class StaticSiteGenerator {
   private outputDir: string
   private templatesDir: string
   private sourceDir: string
+  private baseUrl: string
 
   constructor(
     designSystem: DesignSystem,
     outputDir: string = './dist',
     templatesDir: string = './templates',
-    sourceDir: string = '.'
+    sourceDir: string = '.',
+    baseUrl: string = ''
   ) {
     this.outputDir = outputDir
     this.templatesDir = templatesDir
     this.sourceDir = sourceDir
-    this.renderer = new DesignSystemRenderer(designSystem, '')
+    this.baseUrl = baseUrl
+    this.renderer = new DesignSystemRenderer(designSystem, baseUrl)
   }
 
   /**
@@ -147,16 +150,16 @@ export class StaticSiteGenerator {
       const coverResult = await this.generateCoverPage(portfolio)
       if (coverResult.success) {
         result.count++
-        result.files.push('portada.html')
+        result.files.push('index.html')
       } else {
         result.errors.push(...coverResult.errors)
       }
 
-      // Generate index page
+      // Generate table of contents page
       const indexResult = await this.generateIndexPage(portfolio)
       if (indexResult.success) {
         result.count++
-        result.files.push('index.html')
+        result.files.push('contenido.html')
       } else {
         result.errors.push(...indexResult.errors)
       }
@@ -192,7 +195,7 @@ export class StaticSiteGenerator {
 
         // Generate evidence pages for this unit
         for (const evidence of unit.evidencias) {
-          const evidenceResult = await this.generateEvidencePage(evidence, unit)
+          const evidenceResult = await this.generateEvidencePage(evidence, unit, portfolio)
           if (evidenceResult.success) {
             result.count++
             result.files.push(`unidad-${unit.numero}/evidencia-${evidence.id}/index.html`)
@@ -258,7 +261,7 @@ export class StaticSiteGenerator {
         return { success: false, errors: renderResult.errors }
       }
 
-      const outputPath = resolve(this.outputDir, 'portada.html')
+      const outputPath = resolve(this.outputDir, 'index.html')
       writeFileSync(outputPath, renderResult.html, 'utf-8')
 
       return { success: true, errors: [] }
@@ -288,11 +291,15 @@ export class StaticSiteGenerator {
           numero: u.numero,
           titulo: u.titulo,
           descripcion: u.descripcion,
+          evidenciasCount: u.evidencias.length,
+          isPlural: u.evidencias.length !== 1,
           evidencias: u.evidencias.map((e) => ({
             id: e.id,
             titulo: e.titulo,
           })),
         })),
+        baseUrl: this.baseUrl,
+        currentYear: new Date().getFullYear(),
       }
 
       const renderResult = await this.renderer.renderPage(template, data)
@@ -300,7 +307,7 @@ export class StaticSiteGenerator {
         return { success: false, errors: renderResult.errors }
       }
 
-      const outputPath = resolve(this.outputDir, 'index.html')
+      const outputPath = resolve(this.outputDir, 'contenido.html')
       writeFileSync(outputPath, renderResult.html, 'utf-8')
 
       return { success: true, errors: [] }
@@ -329,7 +336,7 @@ export class StaticSiteGenerator {
         metadata: portfolio.metadata,
         introduccion: portfolio.introduccion,
         introduccionHtml,
-        baseUrl: '',
+        baseUrl: this.baseUrl,
         currentYear: new Date().getFullYear(),
       }
 
@@ -368,7 +375,7 @@ export class StaticSiteGenerator {
         objetivos: portfolio.objetivos,
         objetivosHtml,
         unidades: portfolio.unidades,
-        baseUrl: '',
+        baseUrl: this.baseUrl,
         currentYear: new Date().getFullYear(),
       }
 
@@ -417,14 +424,23 @@ export class StaticSiteGenerator {
             id: e.id,
             titulo: e.titulo,
             tipo: e.tipo,
+            tipoDisplay: { tarea: 'Tarea', proyecto: 'Proyecto', anexo: 'Anexo' }[e.tipo] || e.tipo,
+            formattedDate: new Date(e.fecha).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }),
             fecha: e.fecha,
             descripcion: e.descripcion,
             adjuntos: e.adjuntos,
+            adjuntosCount: e.adjuntos.length,
+            adjuntosPlural: e.adjuntos.length !== 1,
+            unitNumero: unit.numero,
           })),
         },
+        previousUnitNumber: unit.numero > 1 ? unit.numero - 1 : null,
+        nextUnitNumber: unit.numero < 5 ? unit.numero + 1 : null,
+        hasPreviousUnit: unit.numero > 1,
+        hasNextUnit: unit.numero < 5,
         unitDescriptionHtml,
         unitReflectionHtml,
-        baseUrl: '',
+        baseUrl: this.baseUrl,
         currentYear: new Date().getFullYear(),
       }
 
@@ -455,7 +471,8 @@ export class StaticSiteGenerator {
    */
   private async generateEvidencePage(
     evidence: Evidence,
-    unit: Unit
+    unit: Unit,
+    portfolio: PortfolioData
   ): Promise<{ success: boolean; errors: string[] }> {
     try {
       const templatePath = resolve(this.templatesDir, 'evidence.html')
@@ -482,14 +499,7 @@ export class StaticSiteGenerator {
       }[evidence.tipo] || evidence.tipo
 
       const data = {
-        metadata: {
-          titulo: '',
-          autor: '',
-          materia: '',
-          institucion: '',
-          semestre: '',
-          idioma: 'es',
-        },
+        metadata: portfolio.metadata,
         evidence: {
           id: evidence.id,
           titulo: evidence.titulo,
@@ -514,7 +524,7 @@ export class StaticSiteGenerator {
         },
         evidenceContentHtml,
         reflexionPersonalHtml,
-        baseUrl: '',
+        baseUrl: this.baseUrl,
         currentYear: new Date().getFullYear(),
       }
 
@@ -570,7 +580,7 @@ export class StaticSiteGenerator {
         reflexionFinal: portfolio.reflexionFinal,
         reflexionFinalHtml,
         unidades: unidadesWithHtml,
-        baseUrl: '',
+        baseUrl: this.baseUrl,
         currentYear: new Date().getFullYear(),
       }
 
@@ -613,7 +623,7 @@ export class StaticSiteGenerator {
         conclusionHtml,
         unidades: portfolio.unidades,
         totalEvidences,
-        baseUrl: '',
+        baseUrl: this.baseUrl,
         currentYear: new Date().getFullYear(),
       }
 
@@ -686,7 +696,7 @@ export class StaticSiteGenerator {
         titulo: 'Anexos',
         anexos: anexosWithHtml,
         allAttachments,
-        baseUrl: '',
+        baseUrl: this.baseUrl,
         currentYear: new Date().getFullYear(),
       }
 

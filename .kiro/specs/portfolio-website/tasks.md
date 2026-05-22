@@ -259,21 +259,21 @@ This implementation plan transforms the portfolio website design into a series o
 - [x] 14. Checkpoint - Build and Development Complete
   - Ensure all build and development workflow tests pass, ask the user if questions arise.
 
-- [ ] 15. Unit Testing Framework
-  - [ ] 15.1 Set up testing infrastructure
+- [x] 15. Unit Testing Framework
+  - [x] 15.1 Set up testing infrastructure
     - Create src/__tests__/ directory structure
     - Configure Jest or Vitest for unit testing
     - Set up test utilities and helpers
     - _Requirements: 16.4_
 
-  - [ ] 15.2 Write unit tests for data loading
+  - [x] 15.2 Write unit tests for data loading
     - Test valid YAML parsing
     - Test invalid YAML error handling
     - Test file not found error
     - Test file too large error
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
 
-  - [ ] 15.3 Write unit tests for data validation
+  - [x] 15.3 Write unit tests for data validation
     - Test valid portfolio validation
     - Test missing required fields
     - Test invalid unit numbers
@@ -281,33 +281,33 @@ This implementation plan transforms the portfolio website design into a series o
     - Test invalid dates
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13_
 
-  - [ ] 15.4 Write unit tests for path validation
+  - [x] 15.4 Write unit tests for path validation
     - Test path traversal rejection (..)
     - Test absolute path rejection
     - Test null byte rejection
     - Test allowed directory validation
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8_
 
-  - [ ] 15.5 Write unit tests for template rendering
+  - [x] 15.5 Write unit tests for template rendering
     - Test data interpolation
     - Test HTML escaping
     - Test missing field error handling
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6_
 
-  - [ ] 15.6 Write unit tests for attachment handling
+  - [x] 15.6 Write unit tests for attachment handling
     - Test file copying
     - Test URL generation
     - Test safe filename generation
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9_
 
-  - [ ] 15.7 Write unit tests for navigation
+  - [x] 15.7 Write unit tests for navigation
     - Test navigation menu generation
     - Test link validation
     - Test relative URL generation
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
 
 - [ ] 16. Property-Based Testing
-  - [ ] 16.1 Write property tests for data validation
+  - [x] 16.1 Write property tests for data validation
     - **Property 1: Data Integrity Through Validation**
     - Test that valid data always passes validation
     - Test that invalid data always fails validation

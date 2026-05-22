@@ -51,10 +51,9 @@ export class DesignSystemRenderer {
       '>': '&gt;',
       '"': '&quot;',
       "'": '&#39;',
-      '/': '&#x2F;',
     }
 
-    return text.replace(/[&<>"'\/]/g, (char) => escapeMap[char] || char)
+    return text.replace(/[&<>"']/g, (char) => escapeMap[char] || char)
   }
 
   /**
@@ -107,42 +106,10 @@ export class DesignSystemRenderer {
     let result = template
 
     // Handle loops first (before conditionals) to avoid conflicts
-    result = result.replace(/\{\{#each\s+([^}]+)\}\}([\s\S]*?)\{\{\/each\}\}/g, (_match, arrayKey, content) => {
-      const trimmedKey = arrayKey.trim()
-      const array = this.getNestedValue(data, trimmedKey)
-
-      if (!Array.isArray(array)) {
-        return ''
-      }
-
-      return array
-        .map((item, index) => {
-          // Create item data by spreading both the original data and the item properties
-          const itemData: PageData = {
-            ...data,
-            ...item,
-            this: item,
-            '@index': index,
-            '@first': index === 0,
-            '@last': index === array.length - 1,
-          }
-
-          return this.interpolateTemplate(content, itemData)
-        })
-        .join('')
-    })
+    result = this.processEachBlocks(result, data)
 
     // Handle conditional blocks {{#if condition}}...{{/if}}
-    result = result.replace(/\{\{#if\s+([^}]+)\}\}([\s\S]*?)\{\{\/if\}\}/g, (_match, condition, content) => {
-      const trimmedCondition = condition.trim()
-      const value = this.getNestedValue(data, trimmedCondition)
-
-      // Check if value is truthy
-      if (value) {
-        return content
-      }
-      return ''
-    })
+    result = this.processIfBlocks(result, data)
 
     // Handle triple brace unescaped HTML interpolation {{{variable}}}
     result = result.replace(/\{\{\{([^}]+)\}\}\}/g, (_match, key) => {
@@ -174,6 +141,92 @@ export class DesignSystemRenderer {
       return this.escapeHtml(String(value))
     })
 
+    return result
+  }
+
+  /**
+   * Find the matching closing tag for a block, handling nesting
+   */
+  private findMatchingClose(template: string, openTag: string, closeTag: string, startPos: number): number {
+    let depth = 1
+    let pos = startPos
+    while (pos < template.length && depth > 0) {
+      const nextOpen = template.indexOf(openTag, pos)
+      const nextClose = template.indexOf(closeTag, pos)
+      if (nextClose === -1) return -1
+      if (nextOpen !== -1 && nextOpen < nextClose) {
+        depth++
+        pos = nextOpen + openTag.length
+      } else {
+        depth--
+        if (depth === 0) return nextClose
+        pos = nextClose + closeTag.length
+      }
+    }
+    return -1
+  }
+
+  /**
+   * Process all {{#each}} blocks, supporting nesting
+   */
+  private processEachBlocks(template: string, data: PageData): string {
+    let result = template
+    const openPattern = /\{\{#each\s+([^}]+)\}\}/
+    let match: RegExpExecArray | null
+
+    while ((match = openPattern.exec(result)) !== null) {
+      const fullOpen = match[0]
+      const arrayKey = match[1].trim()
+      const contentStart = match.index + fullOpen.length
+      const closePos = this.findMatchingClose(result, '{{#each', '{{/each}}', contentStart)
+
+      if (closePos === -1) break
+
+      const content = result.substring(contentStart, closePos)
+      const array = this.getNestedValue(data, arrayKey)
+
+      let replacement = ''
+      if (Array.isArray(array)) {
+        replacement = array.map((item, index) => {
+          const itemData: PageData = {
+            ...data,
+            ...(typeof item === 'object' && item !== null ? item as Record<string, unknown> : {}),
+            this: item,
+            '@index': index,
+            '@first': index === 0,
+            '@last': index === array.length - 1,
+          }
+          return this.interpolateTemplate(content, itemData)
+        }).join('')
+      }
+
+      result = result.substring(0, match.index) + replacement + result.substring(closePos + '{{/each}}'.length)
+    }
+    return result
+  }
+
+  /**
+   * Process all {{#if}} blocks, supporting nesting
+   */
+  private processIfBlocks(template: string, data: PageData): string {
+    let result = template
+    const openPattern = /\{\{#if\s+([^}]+)\}\}/
+    let match: RegExpExecArray | null
+
+    while ((match = openPattern.exec(result)) !== null) {
+      const fullOpen = match[0]
+      const condition = match[1].trim()
+      const contentStart = match.index + fullOpen.length
+      const closePos = this.findMatchingClose(result, '{{#if', '{{/if}}', contentStart)
+
+      if (closePos === -1) break
+
+      const content = result.substring(contentStart, closePos)
+      const value = this.getNestedValue(data, condition)
+
+      const replacement = value ? this.interpolateTemplate(content, data) : ''
+      result = result.substring(0, match.index) + replacement + result.substring(closePos + '{{/if}}'.length)
+    }
     return result
   }
 

@@ -234,20 +234,19 @@ export class DevServer {
    */
   private serveFile(filePath: string, res: http.ServerResponse): void {
     try {
-      const content = fs.readFileSync(filePath, 'utf-8')
       const ext = path.extname(filePath).toLowerCase()
-
-      // Determine content type
       const contentType = this.getContentType(ext)
 
       // Inject live reload script into HTML files
       if (ext === '.html') {
+        const content = fs.readFileSync(filePath, 'utf-8')
         const liveReloadScript = this.getLiveReloadScript()
         const modifiedContent = content.replace('</body>', `${liveReloadScript}</body>`)
 
         res.writeHead(200, { 'Content-Type': contentType })
         res.end(modifiedContent)
       } else {
+        const content = fs.readFileSync(filePath)
         res.writeHead(200, { 'Content-Type': contentType })
         res.end(content)
       }

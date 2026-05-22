@@ -119,6 +119,14 @@ export interface CoverPage {
   titulo: string
   /** Cover page subtitle */
   subtitulo?: string
+  /** School/institution logo URL or path */
+  logoEscuela?: string
+  /** Student name */
+  nombreEstudiante: string
+  /** Professor/instructor name */
+  nombreProfesor: string
+  /** Course subject name */
+  materia: string
   /** Cover page image URL */
   imagen?: string
 }

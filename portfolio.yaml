@@ -1,6 +1,6 @@
 metadata:
-  titulo: Mi Portafolio de Cómputo en la Nube
-  autor: Juan Pérez García
+  titulo: Portafolio de Cómputo en la Nube
+  autor: Mario Irigoyen Estrada
   materia: Cómputo en la Nube
   institucion: TecNM Saltillo
   semestre: 10mo
@@ -9,6 +9,10 @@ metadata:
 portada:
   titulo: Portafolio de Cómputo en la Nube
   subtitulo: Semestre 10mo - TecNM Saltillo
+  logoEscuela: /assets/logo-escuela.png
+  nombreEstudiante: Mario Irigoyen Estrada
+  nombreProfesor: Dr. Carlos López
+  materia: Cómputo en la Nube
 
 indice:
   titulo: Índice
