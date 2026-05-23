@@ -204,7 +204,7 @@ export class DataValidator {
     }
 
     // Validate evidence type
-    if (!evidenceObj.tipo || !VALID_EVIDENCE_TYPES.includes(evidenceObj.tipo as string)) {
+    if (!evidenceObj.tipo || !VALID_EVIDENCE_TYPES.includes((evidenceObj.tipo as string).toLowerCase())) {
       this.addError(
         `Evidence ${evidenceIndex} in unit ${unitIndex} tipo must be one of: ${VALID_EVIDENCE_TYPES.join(", ")}`,
         `unidades[${unitIndex}].evidencias[${evidenceIndex}].tipo`,

@@ -11,7 +11,7 @@ portada:
   subtitulo: Semestre 10mo - TecNM Saltillo
   logoEscuela: /assets/logo-escuela.png
   nombreEstudiante: Mario Irigoyen Estrada
-  nombreProfesor: Dr. Carlos López
+  nombreProfesor: Miguel Salazar del bosque
   materia: Cómputo en la Nube
 
 indice:
@@ -21,95 +21,309 @@ indice:
 introduccion:
   titulo: Introducción
   contenido: |
-    Este portafolio documenta mi aprendizaje en el curso de Cómputo en la Nube.
-    A lo largo de cinco unidades, he explorado conceptos fundamentales de computación en la nube.
+    Este portafolio documenta el aprendizaje adquirido en el curso de Cómputo en la Nube, impartido durante el semestre enero-junio de 2026 en el TecNM Saltillo. A lo largo de cinco unidades, se exploraron conceptos fundamentales de computación en la nube, con énfasis en la plataforma Microsoft Azure.
+    
+    El portafolio sirve como método de recopilación de evidencias, centralizando y recapitulando la información de todas las actividades realizadas durante el curso. Además, su desarrollo como aplicación web permite practicar habilidades de desarrollo web, integrando los conocimientos teóricos con la experiencia práctica en tecnologías cloud.
+    
+    ## Sobre este Proyecto
+    
+    El ingeniero pidió una página web para el portafolio, pero me parecía muy aburrido hacer HTML manualmente. Por eso decidí crear un **generador de portafolios web** que transforma un archivo YAML en un sitio web completamente renderizado.
+    
+    ### ¿Qué hace?
+    
+    - **Entrada**: Un único archivo `portfolio.yaml` con toda la información
+    - **Procesamiento**: Valida, parsea y genera el sitio automáticamente
+    - **Salida**: Un sitio web estático listo para desplegar
+    - **Características**: Soporta Markdown, múltiples unidades, evidencias, adjuntos y reflexiones
+    - **Desarrollo**: Incluye servidor de desarrollo con live reload para cambios en tiempo real
 
 objetivos:
   titulo: Objetivos del Curso
   contenido: |
+    Objetivo General:
+    Adquirir el aprendizaje, conocimiento y aplicación de herramientas cloud para crear soluciones de alto nivel.
+    
+    Objetivos Específicos:
     - Comprender los fundamentos de la computación en la nube
     - Implementar soluciones en plataformas cloud
     - Optimizar recursos en entornos distribuidos
 
 unidades:
   - numero: 1
-    titulo: Fundamentos de Cómputo en la Nube
-    descripcion: Introducción a conceptos básicos de cloud computing
+    titulo:  Introducción y fundamentos de cómputo en la nube
+    descripcion: Introducción a los conceptos básicos de cloud computing, incluyendo máquinas virtuales, contenedores, proveedores de nube y modelos de servicio. Se cubrieron temas como el modelo de pago por uso, tipos de servicio (IaaS, PaaS, SaaS), modelos de nube (pública, privada, híbrida), infraestructura on-premise y casos de éxito en la industria.
     objetivos:
       - Entender modelos de servicio (IaaS, PaaS, SaaS)
       - Conocer proveedores principales
       - Identificar casos de uso
     evidencias:
-      - id: tarea-1-1
-        titulo: Investigación de Proveedores Cloud
+      - id: tarea-1-2
+        titulo: Síntesis de las Características de concepto de Cómputo en la Nube
         tipo: tarea
-        descripcion: Análisis comparativo de AWS, Azure y GCP
-        fecha: 2024-01-15
-        contenido: Documento con análisis de características principales
+        descripcion: Sintesis de las caracteristicas y conceptos mas importantes de la Computacion en la Nube
+        fecha: 2026-02-04
+        contenido: |
+          Hacer una síntesis que incluya los siguientes puntos:
+            • Escalabilidad y elasticidad.
+            • Accesibilidad remota.
+            • Aislamiento de recursos.
+            • Alta disponibilidad y tolerancia fallos.
+            • Autoservicio.
+            • Cumplimiento normativo.
+            • Movilidad y flexibilidad.
         adjuntos:
-          - nombre: analisis-proveedores.pdf
-            ruta: attachments/unidad1/analisis-proveedores.pdf
+          - nombre: Mario Irigoyen Act 1.2 Caracteristicas Computo en la Nube.pdf
+            ruta: attachments/unidad1/Mario Irigoyen Act 1.2 Caracteristicas Computo en la Nube.pdf
             tipo: pdf
-      - id: proyecto-1-1
-        titulo: Configuración de Cuenta Cloud
-        tipo: proyecto
-        descripcion: Crear y configurar una cuenta en un proveedor cloud
-        fecha: 2024-01-25
-        contenido: Documentación del proceso de configuración
-        adjuntos: []
-    reflexion: En esta unidad aprendí los conceptos fundamentales de cloud computing
+      - id: tarea-1-3
+        titulo: Ventajas, Desventajas y Riesgos del Cómputo en la Nube
+        tipo: tarea
+        descripcion: Preguntas para reflexionar sobre las ventajas, desventajas y Riesgos del Computo en la Nube
+        fecha: 2026-02-05
+        contenido: El producto para entregar es un archivo tipo PDF que contenga una fotografía de una cuartilla escrita a mano alzada
+        adjuntos: 
+          - nombre: Mario Irigoyen Estrada 1.3 Ventajas y desventajas de la nube.pdf
+            ruta: attachments/unidad1/Mario Irigoyen Estrada 1.3 Ventajas y desventajas de la nube.pdf
+            tipo: pdf
+    reflexion: En esta unidad aprendí los conceptos fundamentales de cloud computing. Entender cómo funciona el modelo de pago por uso y los diferentes tipos de servicio fue clave para comprender por qué las empresas migran a la nube. Las características de escalabilidad y elasticidad son lo que hace que cloud sea tan poderoso.
 
   - numero: 2
-    titulo: Servicios de Infraestructura
-    descripcion: Exploración de servicios IaaS
+    titulo: Arquitectura de la nube
+    descripcion: Exploración de las tres plataformas cloud más grandes (AWS, GCP, Azure) y sus servicios principales. Se cubrieron temas como Git y GitHub para control de versiones, motores de bases de datos, el entorno LAMP, herramientas cloud de alto nivel como Kubernetes y serverless, y se realizaron las primeras prácticas con máquinas virtuales.
     objetivos:
       - Configurar máquinas virtuales
       - Gestionar almacenamiento
       - Implementar redes virtuales
-    evidencias: []
-    reflexion: Unidad en progreso
+    evidencias:
+      - id: tarea-2-1
+        titulo: Explorar la plataforma AWS
+        tipo: tarea
+        descripcion: Exploración de la consola y servicios principales de AWS
+        fecha: 2026-02-13
+        contenido: Identificar los principales componentes, servicios y conceptos de la plataforma AWS y comprender cómo se relacionan con las modalidades de cómputo en la nube (IaaS, PaaS y SaaS). Incluye navegación por la consola, servicios de compute, storage y networking.
+        adjuntos: 
+          - nombre: Exploracion_AWS_Completa.docx.pdf
+            ruta: attachments/unidad2/Exploracion_AWS_Completa.docx.pdf
+            tipo: pdf
+      - id: tarea-2-2
+        titulo: Explorar plataforma Google Cloud
+        tipo: tarea
+        descripcion: Exploración de la consola y servicios principales de Google Cloud Platform
+        fecha: 2026-02-20
+        contenido: Identificar los principales componentes, servicios y conceptos de la plataforma GCP y comprender cómo se relacionan con las modalidades de cómputo en la nube (IaaS, PaaS y SaaS). Incluye Compute Engine, Cloud Storage y App Engine.
+        adjuntos: 
+          - nombre: Irigoyen Estrada Mario 21051450 GCP.pdf
+            ruta: attachments/unidad2/Irigoyen Estrada Mario 21051450 GCP.pdf
+            tipo: pdf
+      - id: tarea-2-3
+        titulo: Actividad GitHub
+        tipo: tarea
+        descripcion: Cuestionario sobre Git y GitHub para control de versiones
+        fecha: 2026-02-25
+        contenido: Cuestionario que requiere crear una cuenta en GitHub, navegar por la plataforma, experimentar con repositorios, entender branches y pull requests, y relacionar lo aprendido con situaciones reales de trabajo colaborativo en equipos de desarrollo.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Github.pdf
+            ruta: attachments/unidad2/Irigoyen Estrada Mario 21051450 Github.pdf
+            tipo: pdf
+      - id: tarea-2-4
+        titulo: Explorar la plataforma MS Azure
+        tipo: tarea
+        descripcion: Exploración de la consola y servicios principales de Microsoft Azure
+        fecha: 2026-02-25
+        contenido: Identificar los principales componentes, servicios y conceptos de la plataforma Azure y comprender cómo se relacionan con las modalidades de cómputo en la nube (IaaS, PaaS y SaaS). Incluye Virtual Machines, App Service y Azure SQL Database.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Azure.pdf
+            ruta: attachments/unidad2/Irigoyen Estrada Mario 21051450 Azure.pdf
+            tipo: pdf
+    reflexion: Explorar las tres plataformas fue útil para ver cómo cada una organiza sus servicios. Git y GitHub son herramientas fundamentales que ya conocía pero fue bueno reforzar. Las máquinas virtuales me recordaron por qué no me gustan, causan muchos más problemas de los que resuelven comparado con bare metal. Prefiero contenedores y Kubernetes, que es mucho más limpio.
 
   - numero: 3
-    titulo: Plataformas y Contenedores
-    descripcion: Uso de PaaS y tecnologías de contenedores
+    titulo: Consideraciones para el desarrollo
+    descripcion: Unidad enfocada en teoría de desarrollo en la nube. Se cubrieron temas como CI/CD, microservicios, conceptos básicos de Docker y buenas prácticas de software. Aunque fue una unidad corta, proporcionó la base teórica necesaria para entender cómo desarrollar aplicaciones modernas en entornos cloud.
     objetivos:
       - Entender Docker y Kubernetes
       - Desplegar aplicaciones en contenedores
       - Orquestar servicios
-    evidencias: []
-    reflexion: Unidad en progreso
+    evidencias: 
+      - id: tarea-3-1
+        titulo: Sinopsis de los microservicios y flujo devops
+        tipo: tarea
+        descripcion: Documento que sintetiza los conceptos clave de microservicios y el flujo de DevOps
+        fecha: 2026-02-26
+        contenido: Sinopsis de una cuartilla sobre microservicios, su arquitectura, ventajas en entornos cloud y cómo se integran con prácticas de DevOps para automatizar el ciclo de vida de desarrollo y despliegue.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario Microservicios y devops 21051450.pdf
+            ruta: attachments/unidad3/Irigoyen Estrada Mario Microservicios y devops 21051450.pdf
+            tipo: pdf
+    reflexion: Esta unidad fue corta pero importante. La teoría sobre CI/CD y microservicios es algo que veo día a día en mi trabajo, así que fue bueno reforzar los conceptos. Docker es fundamental en lo que hago, y ver cómo se enseña desde cero me ayudó a entender mejor cómo explicarlo a otros.
 
   - numero: 4
-    titulo: Bases de Datos en la Nube
-    descripcion: Servicios de base de datos en plataformas cloud
+    titulo: Seguridad
+    descripcion: Unidad dedicada a seguridad en la nube. Se cubrieron normativas, casos reales de hacks, riesgos en entornos cloud, herramientas de gestión de seguridad como IAM y secret managers, amenazas comunes, técnicas de reconocimiento como Google dorks, análisis de tráfico con Wireshark, importancia de HTTPS, buenas prácticas en Linux (nunca usar root), y conceptos de white hacking. Una unidad práctica y aplicada.
     objetivos:
       - Configurar bases de datos relacionales
       - Usar bases de datos NoSQL
       - Implementar replicación y backup
-    evidencias: []
-    reflexion: Unidad en progreso
+    evidencias:
+      - id: tarea-4-1
+        titulo: Práctica de seguridad informática escalada de privilegios
+        tipo: proyecto
+        descripcion: Práctica de concientización sobre escalada de privilegios en Linux
+        fecha: 2026-03-05
+        contenido: Ejercicio práctico que demuestra cómo funcionan las escaladas de privilegios en Linux, por qué nunca se debe usar root para tareas cotidianas, y cómo usar sudo correctamente para mantener la seguridad del sistema.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 4.1.pdf
+            ruta: attachments/unidad4/Irigoyen Estrada Mario 21051450 Actividad 4.1.pdf
+            tipo: pdf
+      - id: tarea-4-2
+        titulo: Demostrar la inyección SQL
+        tipo: proyecto
+        descripcion: |
+          Demostrar cómo funciona la inyección SQL y cómo evitar esta vulnerabilidad en aplicaciones web.
+          Se utilizará una aplicación web vulnerable para realizar pruebas de inyección y aplicar medidas de
+          mitigación.
+        fecha: 2026-03-19
+        contenido: Practica
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 4.1.pdf
+            ruta: attachments/unidad4/Irigoyen Estrada Mario 21051450 Actividad 4.1.pdf
+            tipo: pdf
+      - id: tarea-4-6
+        titulo: Lluvia de conceptos de los aspectos de la ciberseguridad en la nube.
+        tipo: tarea
+        descripcion: Recopilación de conceptos clave sobre ciberseguridad en entornos cloud
+        fecha: 2026-03-11
+        contenido: Lluvia de ideas que reúne los principales aspectos de ciberseguridad en la nube, incluyendo amenazas comunes, vulnerabilidades, mejores prácticas y estrategias de mitigación discutidas en clase.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 lluvia de ideas.pdf
+            ruta: attachments/unidad4/Irigoyen Estrada Mario 21051450 lluvia de ideas.pdf
+            tipo: pdf
+      - id: tarea-4-7
+        titulo: Encontrar la contraseña (overthewire)
+        tipo: tarea
+        descripcion: Ejercicio práctico de hacking ético usando la plataforma OverTheWire
+        fecha: 2026-03-11
+        contenido: Práctica de white hacking donde se resuelven desafíos de OverTheWire para encontrar contraseñas, aplicando técnicas de reconocimiento, análisis y explotación de vulnerabilidades de forma controlada.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 lluvia de ideas.pdf
+            ruta: attachments/unidad4/Irigoyen Estrada Mario 21051450 lluvia de ideas.pdf
+            tipo: pdf
+      - id: tarea-4-9
+        titulo: Políticasd e ciberseguridad en CN
+        tipo: tarea
+        descripcion: Análisis de políticas y estándares de seguridad en computación en la nube
+        fecha: 2026-03-11
+        contenido: Documento que analiza las políticas de ciberseguridad necesarias en entornos cloud, incluyendo normativas, marcos de cumplimiento, gestión de accesos y mejores prácticas para proteger infraestructura y datos.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Politicas de seguridad.pdf
+            ruta: attachments/unidad4/Irigoyen Estrada Mario 21051450 Politicas de seguridad.pdf
+            tipo: pdf
+      - id: tarea-4-10
+        titulo: Análisis de tráfico de red con Wireshark para la prevención de ataques
+        tipo: tarea
+        descripcion: Práctica de análisis de tráfico de red usando Wireshark
+        fecha: 2026-03-23
+        contenido: Ejercicio práctico donde se captura y analiza tráfico de red con Wireshark para identificar patrones, detectar anomalías y comprender cómo funcionan los ataques de red, con el objetivo de implementar medidas preventivas.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Wireshark.pdf
+            ruta: attachments/unidad4/Irigoyen Estrada Mario 21051450 Wireshark.pdf
+            tipo: pdf
+    reflexion: Esta fue la unidad más divertida. Ver casos reales de hacks, practicar SQL injection y usar Wireshark fue mucho más interesante que la teoría pura. Me gustó aprender sobre IAM, secret managers y por qué nunca debes usar root. Honestamente, me gustaría irme más hacia DevSecOps. El monitoreo y reliability que hago ahora con SLOs, métricas y logs se me hace bastante aburrido comparado con la seguridad.
 
   - numero: 5
-    titulo: Seguridad y Optimización
-    descripcion: Prácticas de seguridad y optimización de costos
+    titulo: Diseño y Desarrollo de una aplicación informática en la nube
+    descripcion: Unidad práctica donde se aplicaron todos los conceptos vistos en las unidades anteriores. Se realizaron prácticas en Azure, se utilizó serverless para pequeñas aplicaciones, se profundizó en Docker y prácticas de contenerización. Esta unidad consolidó el aprendizaje teórico con experiencia práctica real en plataformas cloud.
     objetivos:
       - Implementar controles de seguridad
       - Optimizar costos de infraestructura
       - Monitorear y auditar recursos
-    evidencias: []
-    reflexion: Unidad en progreso
+    evidencias:
+      - id: tarea-5-2
+        titulo: Análisis y Diseño de una Arquitectura de Red en la Nube (Caso Real)
+        tipo: tarea
+        descripcion: Análisis y diseño de una arquitectura de red completa en la nube basada en un caso real
+        fecha: 2026-04-16
+        contenido: Proyecto que incluye el análisis de requisitos, diseño de arquitectura de red en la nube, consideraciones de seguridad, escalabilidad y disponibilidad. Incluye diagrama de la solución implementada.
+        adjuntos:
+          - nombre: Mario Irigoyen Análisis y Diseño de una Arquitectura de Red en la Nube (Caso Real)..pdf
+            ruta: attachments/unidad5/Mario Irigoyen Análisis y Diseño de una Arquitectura de Red en la Nube (Caso Real)..pdf
+            tipo: pdf
+          - nombre: Diagrama Solución Nube
+            ruta: assets/unidad5/DiagramaComputo.drawio.png
+            tipo: imagen
+      - id: tarea-5-3
+        titulo: Curso introducción a la contenerización y virtualización.
+        tipo: proyecto
+        descripcion: Curso sobre conceptos fundamentales de contenerización y virtualización
+        fecha: 2026-04-21
+        contenido: Proyecto que cubre los conceptos básicos de contenerización versus virtualización, ventajas y desventajas de cada enfoque, y cómo se aplican en entornos cloud modernos.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 5.3.pdf
+            ruta: attachments/unidad5/Irigoyen Estrada Mario 21051450 Actividad 5.3.pdf
+            tipo: pdf
+      - id: tarea-5-4
+        titulo: Instalación de Docker
+        tipo: tarea
+        descripcion: Práctica de instalación y configuración de Docker
+        fecha: 2026-04-22
+        contenido: Ejercicio práctico que cubre la instalación de Docker, configuración del entorno, creación de imágenes básicas y ejecución de contenedores.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 5.4.pdf
+            ruta: attachments/unidad5/Irigoyen Estrada Mario 21051450 Actividad 5.4.pdf
+            tipo: pdf
+      - id: tarea-5-7
+        titulo: Creación de VM en la nube
+        tipo: tarea
+        descripcion: Práctica de creación y configuración de máquinas virtuales en Azure
+        fecha: 2026-04-24
+        contenido: Ejercicio práctico donde se crean máquinas virtuales en Azure, se configuran redes, almacenamiento y se establecen conexiones remotas.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 5.7.docx.pdf
+            ruta: attachments/unidad5/Irigoyen Estrada Mario 21051450 Actividad 5.7.docx.pdf
+            tipo: pdf
+      - id: tarea-5-8
+        titulo: Instalación del entorno LAMP en una máquina virtual en infraestructura de la nube.
+        tipo: tarea
+        descripcion: Instalación y configuración del stack LAMP en una VM en la nube
+        fecha: 2026-04-29
+        contenido: Práctica que cubre la instalación de Linux, Apache, MySQL y PHP en una máquina virtual en Azure, configuración de aplicaciones web y gestión de bases de datos.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 5.8.pdf
+            ruta: attachments/unidad5/Irigoyen Estrada Mario 21051450 Actividad 5.8.pdf
+            tipo: pdf
+      - id: tarea-5-9
+        titulo: Despliegue de aplicación CRUD en la nube
+        tipo: tarea
+        descripcion: Despliegue de una aplicación CRUD completa en infraestructura cloud
+        fecha: 2026-04-30
+        contenido: Proyecto que implementa una aplicación CRUD (Create, Read, Update, Delete) con interfaz web, base de datos y la despliega en Azure, demostrando el ciclo completo de desarrollo a producción.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 5.9.docx.pdf
+            ruta: attachments/unidad5/Irigoyen Estrada Mario 21051450 Actividad 5.9.docx.pdf
+            tipo: pdf
+      - id: tarea-5-10
+        titulo: Migracion a servicios administrados
+        tipo: tarea
+        descripcion: Migración de aplicación a servicios administrados en la nube
+        fecha: 2026-05-08
+        contenido: Ejercicio que toma la aplicación anterior y la migra a servicios administrados de Azure (como App Service, Azure Database), eliminando la necesidad de gestionar VMs y enfocándose en la aplicación.
+        adjuntos:
+          - nombre: Irigoyen Estrada Mario 21051450 Actividad 5.10.pdf
+            ruta: attachments/unidad5/Irigoyen Estrada Mario 21051450 Actividad 5.10.pdf
+            tipo: pdf
+    reflexion: Esta fue la unidad más práctica y donde todo cobró sentido. Pasar de VMs a Azure, usar serverless y Docker fue donde realmente vi cómo funcionan las cosas. Docker confirmó por qué lo prefiero sobre VMs. El despliegue de la aplicación CRUD y la migración a servicios administrados fueron ejercicios útiles que me mostraron cómo se hace en la realidad.
 
 reflexionFinal:
   titulo: Reflexión Final
   contenido: |
-    A través de este curso, he adquirido conocimientos fundamentales en computación en la nube.
-    Las prácticas realizadas me han permitido entender mejor cómo funcionan los servicios cloud.
+    Siendo DevOps/SRE, trabajo día a día con GKE, así que fue interesante ver cómo funciona Azure y explorar una plataforma diferente. Las máquinas virtuales me recordaron por qué me encanta Docker y la contenerización, es lo que hago constantemente en mi trabajo de estabilización y resiliencia de clusters.
+    
+    Lo que más me gustó fue que hacer todos los trabajos al mismo tiempo fue un buen ejercicio de time management. Y el último proyecto fue divertido porque en lugar de escribir HTML manualmente, hice una automatización que genera todo solo. Eso es lo que me gusta, automatizar en lugar de hacer cosas repetitivas.
 
 conclusion:
   titulo: Conclusión
   contenido: |
-    Este portafolio representa mi progreso en el aprendizaje de cómputo en la nube.
-    Continuaré expandiendo mis conocimientos en esta área.
+    Este portafolio fue importante para mi aprendizaje porque me permitió documentar y organizar todo lo que hice durante el curso. No solo recopila las evidencias de cada actividad, sino que también me ayudó a ver el progreso que tuve de una unidad a otra. Además, desarrollarlo como una aplicación web me dio la oportunidad de practicar desarrollo real mientras aprendía sobre cloud computing, lo que hizo el aprendizaje más práctico y aplicable.
 
 anexos:
   - titulo: Referencias Bibliográficas
@@ -117,3 +331,4 @@ anexos:
       - AWS Documentation
       - Azure Learning Paths
       - Google Cloud Training
+      - Material de clase

@@ -170,6 +170,9 @@ export class DevServer {
       filePath = filePath.split('?')[0]
     }
 
+    // Decode URL-encoded characters (e.g. %20 for spaces)
+    filePath = decodeURIComponent(filePath)
+
     // Remove leading slash
     if (filePath.startsWith('/')) {
       filePath = filePath.slice(1)

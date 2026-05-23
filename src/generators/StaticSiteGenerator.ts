@@ -424,8 +424,8 @@ export class StaticSiteGenerator {
             id: e.id,
             titulo: e.titulo,
             tipo: e.tipo,
-            tipoDisplay: { tarea: 'Tarea', proyecto: 'Proyecto', anexo: 'Anexo' }[e.tipo] || e.tipo,
-            formattedDate: new Date(e.fecha).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }),
+            tipoDisplay: { tarea: 'Tarea', proyecto: 'Proyecto', anexo: 'Anexo' }[e.tipo.toLowerCase()] || e.tipo,
+            formattedDate: (() => { const [y, m, d] = String(e.fecha).split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }); })(),
             fecha: e.fecha,
             descripcion: e.descripcion,
             adjuntos: e.adjuntos,
@@ -485,18 +485,21 @@ export class StaticSiteGenerator {
         : ''
 
       // Format date for display
-      const formattedDate = new Date(evidence.fecha).toLocaleDateString('es-ES', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
+      const formattedDate = (() => {
+        const [year, month, day] = String(evidence.fecha).split('-').map(Number)
+        return new Date(year, month - 1, day).toLocaleDateString('es-ES', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        })
+      })()
 
       // Format evidence type for display
       const tipoDisplay = {
         tarea: 'Tarea',
         proyecto: 'Proyecto',
         anexo: 'Anexo',
-      }[evidence.tipo] || evidence.tipo
+      }[evidence.tipo.toLowerCase()] || evidence.tipo
 
       const data = {
         metadata: portfolio.metadata,
